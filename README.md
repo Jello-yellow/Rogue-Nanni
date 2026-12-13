@@ -6,13 +6,13 @@ A small, complete role-playing game for Windows, written in Python with Tkinter.
 The game draws all of its art with canvas shapes. There are no image files to load,
 no sound files and no external packages. The program icon is painted by the same code.
 
-**Version 3.1** · single Python file · about 14,000 lines · 314 maps · 5 main chapters · 50 side quests
+**Version 3.4** · single Python file · about 16,000 lines · 330 maps · 5 main chapters · 53 side quests
 
 ![Title screen](screenshots/01-title.png)
 
 ## Download and play
 
-1. Open **[Rogue Nanni.exe](https://github.com/Jello-yellow/Rogue-Nanni/releases/download/v3.1.0/Rogue.Nanni.exe)** and choose **Download**.
+1. Open **[Rogue Nanni.exe](https://github.com/Jello-yellow/Rogue-Nanni/releases/latest/download/Rogue.Nanni.exe)** and choose **Download**.
    The same file also sits in the repository as [`Rogue Nanni.exe`](https://github.com/Jello-yellow/Rogue-Nanni/raw/main/Rogue%20Nanni.exe).
 2. Put the file in a folder where you can write (for example `Desktop\Rogue Nanni\`).
 3. Double-click **Rogue Nanni.exe**.
@@ -33,7 +33,7 @@ There is nothing to install. The game keeps its save files in the same folder.
 - To check by hand: press **E**, then **U**.
 - The check needs internet. If GitHub is not reachable, the game starts as normal.
 - A run from the Python file cannot replace itself. The update screen has a button that opens the GitHub page instead.
-- Version 3.0 and older have no updater. Download version 3.1 once by hand.
+- Version 3.0 and older have no updater. Download version 3.1 or newer once by hand.
 - The check sends no data about you.
 
 ## How to play
@@ -45,7 +45,7 @@ ten far regions, a guild hall and many side jobs wait for you.
 | Key | Action |
 | --- | --- |
 | **WASD** / arrow keys | Walk |
-| **Space** / **Enter** | Talk, open, read |
+| **Space** / **Enter** | Talk, open, read, mine ore |
 | **I** | Satchel (items) |
 | **Q** | Quest log |
 | **E** | Menu (save, load, world map, travel, books, bounties, path, deeds, renown) |
@@ -61,12 +61,19 @@ At a level up: pick one boon with **1–4**.
 ## Features
 
 - **Story:** a five-chapter main quest that continues after the dragon, plus 50 side quests.
-- **World:** 314 maps across ten regions and the old world, with roads, towns, villages,
-  houses you can enter, guild halls, caves, ruins and a castle.
+- **World:** 330 maps across ten regions and the old world, with roads, towns, villages,
+  houses you can enter, guild halls, caves, abandoned mines, ruins and a castle.
+- **Mines:** four mine complexes across seventeen maps. Greyvein is the oldest working mine.
+  Rustfall, the Hollow Bell and Glasswake each have their own miners, their own story and
+  their own special ore, and each now runs three levels deep. Every story sends you below:
+  meet Nell in the Sealed Seam, the Listener in the Bell Heart or the Keeper in the Drowned
+  Shrine before you hand in the ore. Each mine has a large hall, a deep level and its own
+  landmarks: a burning furnace, a giant bell, a drowned altar. Face a seam and press
+  **Space** to mine it. Common and special ore feed ten workbench recipes.
 - **Battles:** turn-based fights against 31 kinds of foe, including 11 bosses.
   Use Dagger Strike, Guard, Shadowstep, Smoke Bomb, potions or escape.
 - **Growth:** level-up boons (ATK, DEF, HP, MP), three paths (Blade, Shadow, Trickery),
-  forged gear and set bonuses.
+  forged gear, ten workbench recipes and set bonuses.
 - **Town life:** shops and smiths, inns, a workbench, a bounty board, a rematch hall,
   a library of 100 books, a deeds wall, renown and your own guild room.
 - **Books that matter:** read lore books to weaken beasts and make potions stronger.
@@ -87,14 +94,16 @@ At a level up: pick one boon with **1–4**.
 | ![Level up](screenshots/10-levelup.png) <br> **Level-up boons** | ![Dialogue](screenshots/11-dialogue.png) <br> **Dialogue** |
 | ![World map](screenshots/12-world-map.png) <br> **World map** | ![Guild hall](screenshots/13-guild.png) <br> **Rogues' Guild Hall** |
 | ![Books](screenshots/14-books.png) <br> **Book shelf** | ![Book page](screenshots/15-book-page.png) <br> **Book page** |
+| ![Rustfall Mine](screenshots/16-mines.png) <br> **Rustfall Mine** | ![The Cinder Hall](screenshots/17-cinder-hall.png) <br> **Rustfall: The Cinder Hall** |
+| ![The Bell Heart](screenshots/18-bell-heart.png) <br> **Hollow Bell: The Bell Heart** | ![The Drowned Shrine](screenshots/19-drowned-shrine.png) <br> **Glasswake: The Drowned Shrine** |
 
 ## Save files
 
 - Saves live next to the game: `savegame_1.json` to `savegame_3.json`, plus `savegame_4.json` for the autosave.
 - If that folder is read-only, the game uses `%LOCALAPPDATA%\Rogue Nanni` instead.
 - To start again, delete those files or use an empty save slot.
-- Saves from older versions still load. The old "Second Life" and "Third Life" deeds stay
-  on the record for those saves.
+- Saves from older versions still load. Mine seams and mine stories start fresh in an old save.
+  The old "Second Life" and "Third Life" deeds stay on the record for those saves.
 
 ## Run from source
 
@@ -125,8 +134,8 @@ with the game icon (`game.ico`) and version details (`version_info.txt`).
 | File | What it is |
 | --- | --- |
 | `Rogue_Nanni-v3.py` | The complete game: art, maps, quests, battles, saves and the updater |
-| `Rogue Nanni.exe` | Ready-to-run Windows build of version 3.1 |
-| `screenshots/` | 15 pictures of the game and its menus |
+| `Rogue Nanni.exe` | Ready-to-run Windows build of version 3.3 |
+| `screenshots/` | 19 pictures of the game and its menus |
 | `game.ico` | Program icon, painted by the game |
 | `Rogue Nanni.spec` | PyInstaller build recipe |
 | `version_info.txt` | Windows version details |

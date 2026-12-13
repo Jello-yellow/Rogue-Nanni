@@ -53,7 +53,7 @@ WIN_H = VIEW_H + HUD_H          # 720
 ENCOUNTER_MIN_STEPS = 5          # minimum steps between random battles
 
 APP_NAME = "Rogue Nanni"
-GAME_VERSION = "3.1.0"
+GAME_VERSION = "3.4.0"
 GITHUB_SLUG = "Jello-yellow/Rogue-Nanni"
 UPDATE_API = f"https://api.github.com/repos/{GITHUB_SLUG}/releases/latest"
 UPDATE_PAGE = f"https://github.com/{GITHUB_SLUG}/releases/latest"
@@ -766,7 +766,7 @@ MAPS = {
             "WSSWWWWSSWWWWSSW",
             "WSSWWWWSSWWWWSSW",
             "WSSSSSSSSSSSSSSW",
-            "ESSSSSSSSSSSSSSW",
+            "ESSSSSSSSSSSSSSE",
             "WSSSSSSSSSSSSSSW",
             "WSSWWWWSSWWWWSSW",
             "WSSWWWWSSWWWWSSW",
@@ -777,6 +777,7 @@ MAPS = {
         "exits": {
             (0, 5): ("woods", 1, 5),
             (14, 10): ("deepcave", 1, 10),
+            (15, 5): ("greyvein", 8, 10),
         },
         "npcs": [
             {
@@ -790,7 +791,8 @@ MAPS = {
                 "talk": "flavor_talk",
                 "dialogue": [
                     "The copper ran out years ago. The golems stayed behind.",
-                    "Deeper in, the tunnels open into a wide cave. Something glows down there.",
+                    "The old crew sank a new shaft east of here. They called it Greyvein.",
+                    "Face a rock seam and press Space. Three blows and the seam is spent.",
                 ],
             }
         ],
@@ -807,6 +809,14 @@ MAPS = {
         ],
         "switches": [],
         "pickups": [],
+        "ore_veins": [
+            {"id": "oldmine_copper_a", "x": 5, "y": 2, "ore": "copper",
+             "hits": 3, "max_hits": 3},
+            {"id": "oldmine_iron_a", "x": 10, "y": 3, "ore": "ironore",
+             "hits": 3, "max_hits": 3},
+            {"id": "oldmine_copper_b", "x": 10, "y": 7, "ore": "copper",
+             "hits": 3, "max_hits": 3},
+        ],
     },
     "deepcave": {
         "name": "Side Area: Deepdelving Cave",
@@ -1042,6 +1052,952 @@ MAPS = {
         ],
         "switches": [],
         "pickups": [],
+    },
+    "minecamp": {
+        "name": "Abandoned Mine: Greyvein Camp",
+        "encounter_rate": 0.0,
+        "scene": "mine",
+        "enemies": [],
+        "grid": [
+            "WWWWWWWWWWWWWWWW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSWWWSSWWWSSSW",
+            "WSSSWWWSSWWWSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSE",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSWWWSSWWWSSSW",
+            "WSSSWWWSSWWWSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WWWWWWWWWWWWWWWW",
+        ],
+        "exits": {
+            (15, 6): ("greyvein", 1, 5),
+        },
+        "npcs": [
+            {
+                "id": "hesk",
+                "name": "Prospector Hesk",
+                "x": 7,
+                "y": 5,
+                "sprite": ("People2.png", 6, 0),
+                "face": ("People2.png", 6),
+                "color": "#d97706",
+                "talk": "flavor_talk",
+                "dialogue": [
+                    "The Greyvein crew left in a hurry. The ore did not.",
+                    "Face a rock seam and press Space. Three good blows and it is spent.",
+                    "Copper and iron feed the guild workbench. Silver, gold and moon crystal lie deeper.",
+                ],
+            }
+        ],
+        "chests": [
+            {
+                "id": "greyvein_camp_cache",
+                "x": 2,
+                "y": 9,
+                "opened": False,
+                "reward_type": "ore",
+                "ore": {"copper": 3, "ironore": 2},
+                "text": "Found 3 Copper Ore and 2 Iron Ore in a rusted tool crate!",
+            }
+        ],
+        "switches": [],
+        "pickups": [],
+    },
+    "greyvein": {
+        "name": "Abandoned Mine: Greyvein Upper Shaft",
+        "encounter_rate": 0.15,
+        "scene": "mine",
+        "enemies": ["goblin", "golem"],
+        "grid": [
+            "WWWWWWWWWWWWWWWW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSWWWSSSSWWWSSW",
+            "WSSWWWSSSSWWWSSW",
+            "WSSSSSSSSSSSSSSW",
+            "ESSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSE",
+            "WSSWWSSSSSSWWSSW",
+            "WSSWWSSSSSSWWSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WWWWWWWWEWWWWWWW",
+        ],
+        "exits": {
+            (8, 11): ("mine", 14, 5),
+            (0, 5): ("minecamp", 14, 5),
+            (15, 6): ("greyvein_deep", 1, 6),
+        },
+        "npcs": [],
+        "chests": [],
+        "switches": [],
+        "pickups": [],
+        "ore_veins": [
+            {"id": "greyvein_copper_a", "x": 5, "y": 2, "ore": "copper",
+             "hits": 3, "max_hits": 3},
+            {"id": "greyvein_iron_a", "x": 10, "y": 3, "ore": "ironore",
+             "hits": 3, "max_hits": 3},
+            {"id": "greyvein_copper_b", "x": 3, "y": 7, "ore": "copper",
+             "hits": 3, "max_hits": 3},
+            {"id": "greyvein_silver_a", "x": 12, "y": 8, "ore": "silver",
+             "hits": 3, "max_hits": 3},
+        ],
+    },
+    "greyvein_deep": {
+        "name": "Abandoned Mine: Greyvein Lower Shaft",
+        "encounter_rate": 0.17,
+        "scene": "mine",
+        "enemies": ["golem", "wraith", "sorcerer"],
+        "grid": [
+            "WWWWWWWWWWWWWWWW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSWWWWSSWWWWSSW",
+            "WSSWWWWSSWWWWSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "ESSSSSSSSSSSSSSE",
+            "WSSSSSSSSSSSSSSW",
+            "WSSWWWWSSWWWWSSW",
+            "WSSWWWWSSWWWWSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WWWWWWWWWWWWWWWW",
+        ],
+        "exits": {
+            (0, 6): ("greyvein", 14, 6),
+            (15, 6): ("greyvein_vault", 1, 6),
+        },
+        "npcs": [],
+        "chests": [],
+        "switches": [],
+        "pickups": [],
+        "ore_veins": [
+            {"id": "greyvein_deep_iron_a", "x": 5, "y": 3, "ore": "ironore",
+             "hits": 3, "max_hits": 3},
+            {"id": "greyvein_deep_silver_a", "x": 10, "y": 2, "ore": "silver",
+             "hits": 3, "max_hits": 3},
+            {"id": "greyvein_deep_gold_a", "x": 5, "y": 8, "ore": "goldore",
+             "hits": 3, "max_hits": 3},
+            {"id": "greyvein_deep_silver_b", "x": 10, "y": 9, "ore": "silver",
+             "hits": 3, "max_hits": 3},
+        ],
+    },
+    "greyvein_vault": {
+        "name": "Abandoned Mine: Crystal Vault",
+        "encounter_rate": 0.19,
+        "scene": "mine",
+        "enemies": ["golem", "sorcerer", "wraith"],
+        "grid": [
+            "WWWWWWWWWWWWWWWW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSWWSSSSSSWWSSW",
+            "WSSWWSSSSSSWWSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "ESSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSWWSSSSSSWWSSW",
+            "WSSWWSSSSSSWWSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WWWWWWWWWWWWWWWW",
+        ],
+        "exits": {
+            (0, 6): ("greyvein_deep", 14, 6),
+        },
+        "npcs": [],
+        "chests": [
+            {
+                "id": "greyvein_vault_plate",
+                "x": 8,
+                "y": 4,
+                "opened": False,
+                "reward_type": "armor",
+                "reward_name": "Greyvein Plate",
+                "reward_def": 15,
+                "text": "Found the Greyvein Plate (+15 DEF)! Equipped automatically.",
+            }
+        ],
+        "switches": [],
+        "pickups": [],
+        "ore_veins": [
+            {"id": "greyvein_vault_gold_a", "x": 4, "y": 2, "ore": "goldore",
+             "hits": 3, "max_hits": 3},
+            {"id": "greyvein_vault_crystal_a", "x": 11, "y": 3, "ore": "crystal",
+             "hits": 3, "max_hits": 3},
+            {"id": "greyvein_vault_crystal_b", "x": 4, "y": 8, "ore": "crystal",
+             "hits": 3, "max_hits": 3},
+            {"id": "greyvein_vault_crystal_c", "x": 11, "y": 9, "ore": "crystal",
+             "hits": 3, "max_hits": 3},
+        ],
+    },
+    # ---------------- THE THREE SEPARATE MINES ----------------
+    "steppe_rustfall_camp": {
+        "name": "Rustfall Mine: Cinder Camp",
+        "encounter_rate": 0.0,
+        "scene": "mine",
+        "tint": "#b45309",
+        "enemies": [],
+        "grid": [
+            "WWWWWWWWWWWWWWWW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSWWWSSSSWWWSSW",
+            "WSSWWWSSSSWWWSSW",
+            "WSSSSSSSSSSSSSSW",
+            "ESSSSSSSSSSSSSSE",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSWWWSSSSWWWSSW",
+            "WSSWWWSSSSWWWSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WWWWWWWWWWWWWWWW",
+        ],
+        "exits": {
+            (15, 5): ("steppe_rustfall_shaft", 1, 5),
+        },
+        "npcs": [
+            {
+                "id": "rilla",
+                "name": "Miner Etta Vane",
+                "x": 6,
+                "y": 6,
+                "sprite": ("People2.png", 4, 0),
+                "face": ("People2.png", 4),
+                "color": "#f97316",
+                "talk": "mine_story",
+                "mine": "rustfall",
+            },
+            {
+                "id": "meb",
+                "name": "Cook Meb",
+                "x": 10,
+                "y": 6,
+                "sprite": ("People2.png", 2, 0),
+                "face": ("People2.png", 2),
+                "color": "#facc15",
+                "talk": "mine_lore",
+                "mine": "rustfall",
+            },
+        ],
+        "chests": [
+            {
+                "id": "rustfall_camp_cache",
+                "x": 2,
+                "y": 9,
+                "opened": False,
+                "reward_type": "potion",
+                "reward_amount": 2,
+                "text": "Found 2 Crimson Potions in a scorched dinner crate!",
+            }
+        ],
+        "switches": [],
+        "pickups": [],
+    },
+    "steppe_rustfall_shaft": {
+        "name": "Rustfall Mine: The Ember Seam",
+        "encounter_rate": 0.16,
+        "scene": "mine",
+        "tint": "#b45309",
+        "enemies": ["golem", "wolfman", "dustjackal"],
+        "grid": [
+            "WWWWWWWWWWWWWWWW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSWWWWSSWWWWSSW",
+            "WSSWWWWSSWWWWSSW",
+            "WSSSSSSSSSSSSSSW",
+            "ESSSSSSSSSSSSSSE",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSWWWWSSWWWWSSW",
+            "WSSWWWWSSWWWWSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WWWWWWWWWWWWWWWW",
+        ],
+        "exits": {
+            (0, 5): ("steppe_rustfall_camp", 14, 5),
+            (15, 5): ("steppe_rustfall_hall", 1, 5),
+        },
+        "props": [
+            {"kind": "scar", "tiles": [[5, 5], [9, 7], [2, 9]]},
+            {"kind": "candles", "tiles": [[6, 4]]},
+        ],
+        "npcs": [
+            {
+                "id": "cade_ash",
+                "name": "Cade, Ash and Ember",
+                "x": 8,
+                "y": 5,
+                "sprite": ("People2.png", 5, 0),
+                "face": ("People2.png", 5),
+                "color": "#cbd5e1",
+                "talk": "mine_lore",
+                "mine": "rustfall",
+                "who": "ghost",
+            }
+        ],
+        "chests": [
+            {
+                "id": "rustfall_shaft_cache",
+                "x": 13,
+                "y": 4,
+                "opened": False,
+                "reward_type": "ether",
+                "reward_amount": 2,
+                "text": "Found 2 Starlight Ethers and a fire-scorched shift log in the tool niche!",
+            }
+        ],
+        "switches": [],
+        "pickups": [],
+        "ore_veins": [
+            {"id": "rustfall_ember_a", "x": 3, "y": 2, "ore": "emberstone",
+             "hits": 3, "max_hits": 3},
+            {"id": "rustfall_ember_b", "x": 6, "y": 3, "ore": "emberstone",
+             "hits": 3, "max_hits": 3},
+            {"id": "rustfall_ember_c", "x": 9, "y": 2, "ore": "emberstone",
+             "hits": 3, "max_hits": 3},
+            {"id": "rustfall_ember_d", "x": 12, "y": 3, "ore": "emberstone",
+             "hits": 3, "max_hits": 3},
+            {"id": "rustfall_ember_e", "x": 3, "y": 8, "ore": "emberstone",
+             "hits": 3, "max_hits": 3},
+            {"id": "rustfall_iron_a", "x": 9, "y": 8, "ore": "ironore",
+             "hits": 3, "max_hits": 3},
+        ],
+    },
+    "ridge_bellcamp": {
+        "name": "Hollow Bell Mine: Bell Camp",
+        "encounter_rate": 0.0,
+        "scene": "mine",
+        "tint": "#6d28d9",
+        "enemies": [],
+        "grid": [
+            "WWWWWWWWWWWWWWWW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSWWWWWWSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSWWSSSSSSWWSSW",
+            "ESSSSSSSSSSSSSSE",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSWWWWWWSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WWWWWWWWWWWWWWWW",
+        ],
+        "exits": {
+            (15, 5): ("ridge_bellshaft", 1, 5),
+        },
+        "npcs": [
+            {
+                "id": "senn",
+                "name": "Bell-warden Senn",
+                "x": 7,
+                "y": 6,
+                "sprite": ("People1.png", 5, 0),
+                "face": ("People1.png", 5),
+                "color": "#93c5fd",
+                "talk": "mine_story",
+                "mine": "bell",
+            },
+            {
+                "id": "ode",
+                "name": "Runner Ode",
+                "x": 10,
+                "y": 6,
+                "sprite": ("People1.png", 2, 0),
+                "face": ("People1.png", 2),
+                "color": "#c084fc",
+                "talk": "mine_lore",
+                "mine": "bell",
+            },
+        ],
+        "chests": [
+            {
+                "id": "bell_camp_cache",
+                "x": 2,
+                "y": 9,
+                "opened": False,
+                "reward_type": "potion",
+                "reward_amount": 2,
+                "text": "Found 2 Crimson Potions in the bell-warden's stores!",
+            }
+        ],
+        "switches": [],
+        "pickups": [],
+    },
+    "ridge_bellshaft": {
+        "name": "Hollow Bell Mine: The Ringing Shaft",
+        "encounter_rate": 0.17,
+        "scene": "mine",
+        "tint": "#6d28d9",
+        "enemies": ["gargoyle", "golem", "cragram"],
+        "grid": [
+            "WWWWWWWWWWWWWWWW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSWWSSSSSSWWSSW",
+            "WSSWWSSSSSSWWSSW",
+            "WSSSSSSSSSSSSSSW",
+            "ESSSSSSSSSSSSSSE",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSWWSSSSSSWWSSW",
+            "WSSWWSSSSSSWWSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WWWWWWWWWWWWWWWW",
+        ],
+        "exits": {
+            (0, 5): ("ridge_bellcamp", 14, 5),
+            (15, 5): ("ridge_bellring", 1, 5),
+        },
+        "props": [
+            {"kind": "candles", "tiles": [[5, 5], [9, 4]]},
+            {"kind": "rubble", "tiles": [[2, 9], [13, 9]]},
+        ],
+        "npcs": [],
+        "chests": [
+            {
+                "id": "bell_shaft_cache",
+                "x": 7,
+                "y": 4,
+                "opened": False,
+                "reward_type": "ether",
+                "reward_amount": 2,
+                "text": "Found 2 Starlight Ethers in a crack that hums one low note!",
+            }
+        ],
+        "switches": [],
+        "pickups": [],
+        "ore_veins": [
+            {"id": "bell_silver_a", "x": 3, "y": 2, "ore": "bellsilver",
+             "hits": 3, "max_hits": 3},
+            {"id": "bell_plain_a", "x": 4, "y": 2, "ore": "silver",
+             "hits": 3, "max_hits": 3},
+            {"id": "bell_silver_b", "x": 12, "y": 3, "ore": "bellsilver",
+             "hits": 3, "max_hits": 3},
+            {"id": "bell_silver_c", "x": 3, "y": 8, "ore": "bellsilver",
+             "hits": 3, "max_hits": 3},
+            {"id": "bell_silver_d", "x": 12, "y": 8, "ore": "bellsilver",
+             "hits": 3, "max_hits": 3},
+            {"id": "bell_silver_e", "x": 4, "y": 9, "ore": "bellsilver",
+             "hits": 3, "max_hits": 3},
+        ],
+    },
+    "saltglass_tidecamp": {
+        "name": "Glasswake Mine: Tide Camp",
+        "encounter_rate": 0.0,
+        "scene": "mine",
+        "tint": "#0d9488",
+        "enemies": [],
+        "grid": [
+            "WWWWWWWWWWWWWWWW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSWWWSSSWWWSSW",
+            "WSSSWWWSSSWWWSSW",
+            "WSSSSSSSSSSSSSSW",
+            "ESSSSSSSSSSSSSSE",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSWWWSSSWWWSSW",
+            "WSSSWWWSSSWWWSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WWWWWWWWWWWWWWWW",
+        ],
+        "exits": {
+            (15, 5): ("saltglass_tideshaft", 1, 5),
+        },
+        "npcs": [
+            {
+                "id": "perrin",
+                "name": "Tide-miner Perrin",
+                "x": 5,
+                "y": 6,
+                "sprite": ("People2.png", 3, 0),
+                "face": ("People2.png", 3),
+                "color": "#2dd4bf",
+                "talk": "mine_story",
+                "mine": "tide",
+            },
+            {
+                "id": "isla",
+                "name": "Surveyor Isla",
+                "x": 11,
+                "y": 6,
+                "sprite": ("People1.png", 6, 0),
+                "face": ("People1.png", 6),
+                "color": "#38bdf8",
+                "talk": "mine_lore",
+                "mine": "tide",
+            },
+        ],
+        "chests": [
+            {
+                "id": "tide_camp_cache",
+                "x": 2,
+                "y": 9,
+                "opened": False,
+                "reward_type": "potion",
+                "reward_amount": 2,
+                "text": "Found 2 Crimson Potions in a salt-crusted sea chest!",
+            }
+        ],
+        "switches": [],
+        "pickups": [],
+    },
+    "saltglass_tideshaft": {
+        "name": "Glasswake Mine: The Green Seam",
+        "encounter_rate": 0.18,
+        "scene": "mine",
+        "tint": "#0d9488",
+        "enemies": ["sahagin", "brineeel", "wraith"],
+        "grid": [
+            "WWWWWWWWWWWWWWWW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSWWWWSSWWWWSSW",
+            "WSSWWWWSSWWWWSSW",
+            "WSSSSSSSSSSSSSSW",
+            "ESSSSSSSSSSSSSSE",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSWWWWSSWWWWSSW",
+            "WSSWWWWSSWWWWSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WWWWWWWWWWWWWWWW",
+        ],
+        "exits": {
+            (0, 5): ("saltglass_tidecamp", 14, 5),
+            (15, 5): ("saltglass_tidegallery", 1, 5),
+        },
+        "props": [
+            {"kind": "pool", "tiles": [[5, 5], [9, 7]]},
+            {"kind": "rubble", "tiles": [[2, 9], [13, 4]]},
+        ],
+        "npcs": [],
+        "chests": [
+            {
+                "id": "tide_shaft_cache",
+                "x": 7,
+                "y": 4,
+                "opened": False,
+                "reward_type": "ether",
+                "reward_amount": 3,
+                "text": "Found 3 Starlight Ethers and a barnacled name-plate in the flooded niche!",
+            }
+        ],
+        "switches": [],
+        "pickups": [],
+        "ore_veins": [
+            {"id": "tide_glass_a", "x": 3, "y": 2, "ore": "tideglass",
+             "hits": 3, "max_hits": 3},
+            {"id": "tide_crystal_a", "x": 6, "y": 2, "ore": "crystal",
+             "hits": 3, "max_hits": 3},
+            {"id": "tide_glass_b", "x": 9, "y": 3, "ore": "tideglass",
+             "hits": 3, "max_hits": 3},
+            {"id": "tide_crystal_b", "x": 12, "y": 3, "ore": "crystal",
+             "hits": 3, "max_hits": 3},
+            {"id": "tide_glass_c", "x": 3, "y": 8, "ore": "tideglass",
+             "hits": 3, "max_hits": 3},
+            {"id": "tide_silver_a", "x": 6, "y": 8, "ore": "silver",
+             "hits": 3, "max_hits": 3},
+            {"id": "tide_glass_d", "x": 9, "y": 9, "ore": "tideglass",
+             "hits": 3, "max_hits": 3},
+            {"id": "tide_glass_e", "x": 12, "y": 9, "ore": "tideglass",
+             "hits": 3, "max_hits": 3},
+        ],
+    },
+    # ---------------- RUSTFALL: THE CINDER HALL AND THE SEALED SEAM ----------------
+    "steppe_rustfall_hall": {
+        "name": "Rustfall Mine: The Cinder Hall",
+        "encounter_rate": 0.18,
+        "scene": "mine",
+        "tint": "#9a3412",
+        "enemies": ["golem", "magmahound", "ashharpy", "dustjackal"],
+        "grid": [
+            "WWWWWWWWWWWWWWWW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSWWSSSSSSWWSSW",
+            "WSSWWSSWWSSWWSSW",
+            "ESSWWSSWWSSWWSSE",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSWWSSSSSSWWSSW",
+            "WSSWWSSSSSSWWSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WWWWWWWWWWWWWWWW",
+        ],
+        "exits": {
+            (0, 5): ("steppe_rustfall_shaft", 14, 5),
+            (15, 5): ("steppe_rustfall_deep", 1, 5),
+        },
+        "npcs": [],
+        "chests": [
+            {
+                "id": "rustfall_hall_cache",
+                "x": 14,
+                "y": 1,
+                "opened": False,
+                "reward_type": "ether",
+                "reward_amount": 2,
+                "text": "Found 2 Starlight Ethers in the furnace keeper's niche!",
+            }
+        ],
+        "switches": [],
+        "pickups": [],
+        "ore_veins": [
+            {"id": "rustfall_hall_ember_a", "x": 3, "y": 3, "ore": "emberstone",
+             "hits": 3, "max_hits": 3},
+            {"id": "rustfall_hall_ember_b", "x": 4, "y": 4, "ore": "emberstone",
+             "hits": 3, "max_hits": 3},
+            {"id": "rustfall_hall_ember_c", "x": 11, "y": 3, "ore": "emberstone",
+             "hits": 3, "max_hits": 3},
+            {"id": "rustfall_hall_ember_d", "x": 12, "y": 4, "ore": "emberstone",
+             "hits": 3, "max_hits": 3},
+            {"id": "rustfall_hall_ember_e", "x": 3, "y": 8, "ore": "emberstone",
+             "hits": 3, "max_hits": 3},
+            {"id": "rustfall_hall_ember_f", "x": 4, "y": 9, "ore": "emberstone",
+             "hits": 3, "max_hits": 3},
+            {"id": "rustfall_hall_iron_a", "x": 11, "y": 8, "ore": "ironore",
+             "hits": 3, "max_hits": 3},
+            {"id": "rustfall_hall_iron_b", "x": 12, "y": 9, "ore": "ironore",
+             "hits": 3, "max_hits": 3},
+        ],
+        "props": [
+            {"kind": "furnace", "x": 7, "y": 4, "w": 2, "h": 2},
+            {"kind": "scar", "tiles": [[5, 7], [6, 8], [9, 3], [10, 6], [2, 4], [13, 7], [8, 9]]},
+            {"kind": "rail", "tiles": [[1, 7], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7], [7, 7],
+                                        [8, 7], [9, 7], [10, 7], [11, 7], [12, 7], [13, 7], [14, 7]]},
+            {"kind": "candles", "tiles": [[6, 5], [9, 5]]},
+        ],
+    },
+    "steppe_rustfall_deep": {
+        "name": "Rustfall Mine: The Sealed Seam",
+        "encounter_rate": 0.19,
+        "scene": "mine",
+        "tint": "#7c2d12",
+        "enemies": ["golem", "magmahound", "ashharpy"],
+        "grid": [
+            "WWWWWWWWWWWWWWWW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSWWWWWWWWWWSSW",
+            "WSSWSSSSSSSSWSSW",
+            "WSSWSSSSSSSSWSSW",
+            "ESSWSSSSSSSSWSSW",
+            "WSSWSSSSSSSSWSSW",
+            "WSSWSSSSSSSSWSSW",
+            "WSSWWWWSSWWWWSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WWWWWWWWWWWWWWWW",
+        ],
+        "exits": {
+            (0, 5): ("steppe_rustfall_hall", 14, 5),
+        },
+        "npcs": [
+            {
+                "id": "nell",
+                "name": "Survivor Nell",
+                "x": 7,
+                "y": 5,
+                "sprite": ("People1.png", 4, 0),
+                "face": ("People1.png", 4),
+                "color": "#fbbf24",
+                "talk": "mine_lore",
+                "mine": "rustfall",
+                "who": "deep",
+            }
+        ],
+        "chests": [
+            {
+                "id": "rustfall_deep_cache",
+                "x": 10,
+                "y": 9,
+                "opened": False,
+                "reward_type": "ether",
+                "reward_amount": 3,
+                "text": "Found 3 Starlight Ethers beside the sealed seam!"
+            }
+        ],
+        "switches": [],
+        "pickups": [],
+        "ore_veins": [
+            {"id": "rustfall_deep_ember_a", "x": 3, "y": 3, "ore": "emberstone",
+             "hits": 3, "max_hits": 3},
+            {"id": "rustfall_deep_ember_b", "x": 12, "y": 3, "ore": "emberstone",
+             "hits": 3, "max_hits": 3},
+            {"id": "rustfall_deep_ember_c", "x": 5, "y": 2, "ore": "emberstone",
+             "hits": 3, "max_hits": 3},
+            {"id": "rustfall_deep_ember_d", "x": 10, "y": 2, "ore": "emberstone",
+             "hits": 3, "max_hits": 3},
+            {"id": "rustfall_deep_crystal_a", "x": 3, "y": 7, "ore": "crystal",
+             "hits": 3, "max_hits": 3},
+            {"id": "rustfall_deep_crystal_b", "x": 12, "y": 7, "ore": "crystal",
+             "hits": 3, "max_hits": 3},
+        ],
+        "props": [
+            {"kind": "seal", "x": 7, "y": 2, "w": 2, "h": 1},
+            {"kind": "scar", "tiles": [[5, 4], [6, 6], [9, 5], [10, 7], [2, 9], [13, 9]]},
+            {"kind": "candles", "tiles": [[6, 4], [9, 6]]},
+            {"kind": "rubble", "tiles": [[2, 3], [13, 3]]},
+        ],
+    },
+    # ---------------- HOLLOW BELL: THE RINGING GALLERY AND THE BELL HEART ----------------
+    "ridge_bellring": {
+        "name": "Hollow Bell Mine: The Ringing Gallery",
+        "encounter_rate": 0.18,
+        "scene": "mine",
+        "tint": "#5b21b6",
+        "enemies": ["gargoyle", "cragram", "ruinstalker", "golem"],
+        "grid": [
+            "WWWWWWWWWWWWWWWW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSWWWWSSWWWWSSW",
+            "WSSWSSSSSSSSWSSW",
+            "WSSWSSSSSSSSWSSW",
+            "ESSWSSSSSSSSWSSE",
+            "WSSWSSSSSSSSWSSW",
+            "WSSWSSSSSSSSWSSW",
+            "WSSWWWWWWWWWWSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WWWWWWWWWWWWWWWW",
+        ],
+        "exits": {
+            (0, 5): ("ridge_bellshaft", 14, 5),
+            (15, 5): ("ridge_bellheart", 1, 5),
+        },
+        "npcs": [],
+        "chests": [
+            {
+                "id": "bell_ring_cache",
+                "x": 6,
+                "y": 6,
+                "opened": False,
+                "reward_type": "ether",
+                "reward_amount": 2,
+                "text": "Found 2 Starlight Ethers in a niche that hums softly!"
+            }
+        ],
+        "switches": [],
+        "pickups": [],
+        "ore_veins": [
+            {"id": "bell_ring_silver_a", "x": 3, "y": 3, "ore": "bellsilver",
+             "hits": 3, "max_hits": 3},
+            {"id": "bell_ring_silver_b", "x": 12, "y": 3, "ore": "bellsilver",
+             "hits": 3, "max_hits": 3},
+            {"id": "bell_ring_silver_c", "x": 3, "y": 7, "ore": "bellsilver",
+             "hits": 3, "max_hits": 3},
+            {"id": "bell_ring_silver_d", "x": 12, "y": 7, "ore": "bellsilver",
+             "hits": 3, "max_hits": 3},
+            {"id": "bell_ring_silver_e", "x": 7, "y": 8, "ore": "bellsilver",
+             "hits": 3, "max_hits": 3},
+            {"id": "bell_ring_plain_a", "x": 8, "y": 8, "ore": "silver",
+             "hits": 3, "max_hits": 3},
+        ],
+        "props": [
+            {"kind": "candles", "tiles": [[6, 3], [9, 5], [6, 7], [10, 7]]},
+            {"kind": "rubble", "tiles": [[2, 9], [13, 9]]},
+        ],
+    },
+    "ridge_bellheart": {
+        "name": "Hollow Bell Mine: The Bell Heart",
+        "encounter_rate": 0.19,
+        "scene": "mine",
+        "tint": "#4c1d95",
+        "enemies": ["gargoyle", "cragram", "ruinstalker", "wraith"],
+        "grid": [
+            "WWWWWWWWWWWWWWWW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSWWSSSSSSWWSSW",
+            "WSSSSSSWWSSSSSSW",
+            "ESSSSSSWWSSSSSSW",
+            "WSSSSSSWWSSSSSSW",
+            "WSSWWSSSSSSWWSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WWWWWWWWWWWWWWWW",
+        ],
+        "exits": {
+            (0, 5): ("ridge_bellring", 14, 5),
+        },
+        "npcs": [
+            {
+                "id": "listener",
+                "name": "The Listener",
+                "x": 7,
+                "y": 8,
+                "sprite": ("People2.png", 5, 0),
+                "face": ("People2.png", 5),
+                "color": "#c4b5fd",
+                "talk": "mine_lore",
+                "mine": "bell",
+                "who": "deep",
+            }
+        ],
+        "chests": [
+            {
+                "id": "bell_heart_cache",
+                "x": 13,
+                "y": 1,
+                "opened": False,
+                "reward_type": "ether",
+                "reward_amount": 3,
+                "text": "Found 3 Starlight Ethers under the bell frame!"
+            }
+        ],
+        "switches": [],
+        "pickups": [],
+        "ore_veins": [
+            {"id": "bell_heart_silver_a", "x": 3, "y": 3, "ore": "bellsilver",
+             "hits": 3, "max_hits": 3},
+            {"id": "bell_heart_silver_b", "x": 11, "y": 3, "ore": "bellsilver",
+             "hits": 3, "max_hits": 3},
+            {"id": "bell_heart_silver_c", "x": 3, "y": 7, "ore": "bellsilver",
+             "hits": 3, "max_hits": 3},
+            {"id": "bell_heart_silver_d", "x": 11, "y": 7, "ore": "bellsilver",
+             "hits": 3, "max_hits": 3},
+            {"id": "bell_heart_silver_e", "x": 7, "y": 6, "ore": "bellsilver",
+             "hits": 3, "max_hits": 3},
+            {"id": "bell_heart_crystal_a", "x": 8, "y": 6, "ore": "crystal",
+             "hits": 3, "max_hits": 3},
+        ],
+        "props": [
+            {"kind": "bell", "x": 7, "y": 4, "w": 2, "h": 2},
+            {"kind": "candles", "tiles": [[6, 6], [9, 6]]},
+            {"kind": "rubble", "tiles": [[2, 9], [13, 9]]},
+        ],
+    },
+    # ---------------- GLASSWAKE: THE FLOODED GALLERY AND THE DROWNED SHRINE ----------------
+    "saltglass_tidegallery": {
+        "name": "Glasswake Mine: The Flooded Gallery",
+        "encounter_rate": 0.18,
+        "scene": "mine",
+        "tint": "#0f766e",
+        "enemies": ["sahagin", "brineeel", "wraith"],
+        "grid": [
+            "WWWWWWWWWWWWWWWW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSWWSSSSSSWWSSW",
+            "WSSWWSSSSSSWWSSW",
+            "ESSSSSSSSSSSSSSE",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSWWSSSSSSWWSSW",
+            "WSSWWSSSSSSWWSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WWWWWWWWWWWWWWWW",
+        ],
+        "exits": {
+            (0, 5): ("saltglass_tideshaft", 14, 5),
+            (15, 5): ("saltglass_tideshrine", 1, 5),
+        },
+        "npcs": [],
+        "chests": [
+            {
+                "id": "tide_gallery_cache",
+                "x": 14,
+                "y": 1,
+                "opened": False,
+                "reward_type": "ether",
+                "reward_amount": 2,
+                "text": "Found 2 Starlight Ethers in a salt-eaten locker!"
+            }
+        ],
+        "switches": [],
+        "pickups": [],
+        "ore_veins": [
+            {"id": "tide_gallery_glass_a", "x": 3, "y": 3, "ore": "tideglass",
+             "hits": 3, "max_hits": 3},
+            {"id": "tide_gallery_glass_b", "x": 11, "y": 3, "ore": "tideglass",
+             "hits": 3, "max_hits": 3},
+            {"id": "tide_gallery_glass_c", "x": 3, "y": 8, "ore": "tideglass",
+             "hits": 3, "max_hits": 3},
+            {"id": "tide_gallery_glass_d", "x": 12, "y": 9, "ore": "tideglass",
+             "hits": 3, "max_hits": 3},
+            {"id": "tide_gallery_crystal_a", "x": 4, "y": 4, "ore": "crystal",
+             "hits": 3, "max_hits": 3},
+            {"id": "tide_gallery_crystal_b", "x": 12, "y": 4, "ore": "crystal",
+             "hits": 3, "max_hits": 3},
+            {"id": "tide_gallery_silver_a", "x": 4, "y": 9, "ore": "silver",
+             "hits": 3, "max_hits": 3},
+            {"id": "tide_gallery_copper_a", "x": 11, "y": 8, "ore": "copper",
+             "hits": 3, "max_hits": 3},
+        ],
+        "props": [
+            {"kind": "pool", "tiles": [[5, 5], [6, 5], [9, 6], [10, 6], [7, 2], [4, 7], [11, 7]]},
+            {"kind": "rubble", "tiles": [[2, 9], [13, 9]]},
+        ],
+    },
+    "saltglass_tideshrine": {
+        "name": "Glasswake Mine: The Drowned Shrine",
+        "encounter_rate": 0.19,
+        "scene": "mine",
+        "tint": "#115e59",
+        "enemies": ["sahagin", "brineeel", "wraith"],
+        "grid": [
+            "WWWWWWWWWWWWWWWW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSWWSSSSSSWWSSW",
+            "WSSSSSSWWSSSSSSW",
+            "ESSSSSSWWSSSSSSW",
+            "WSSSSSSWWSSSSSSW",
+            "WSSWWSSSSSSWWSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WSSSSSSSSSSSSSSW",
+            "WWWWWWWWWWWWWWWW",
+        ],
+        "exits": {
+            (0, 5): ("saltglass_tidegallery", 14, 5),
+        },
+        "npcs": [
+            {
+                "id": "drowned_keeper",
+                "name": "Drowned Keeper",
+                "x": 7,
+                "y": 7,
+                "sprite": ("People2.png", 7, 0),
+                "face": ("People2.png", 7),
+                "color": "#5eead4",
+                "talk": "mine_lore",
+                "mine": "tide",
+                "who": "deep",
+            }
+        ],
+        "chests": [
+            {
+                "id": "tide_shrine_cache",
+                "x": 13,
+                "y": 9,
+                "opened": False,
+                "reward_type": "ether",
+                "reward_amount": 3,
+                "text": "Found 3 Starlight Ethers on the shrine steps!"
+            }
+        ],
+        "switches": [],
+        "pickups": [],
+        "ore_veins": [
+            {"id": "tide_shrine_glass_a", "x": 3, "y": 3, "ore": "tideglass",
+             "hits": 3, "max_hits": 3},
+            {"id": "tide_shrine_glass_b", "x": 12, "y": 3, "ore": "tideglass",
+             "hits": 3, "max_hits": 3},
+            {"id": "tide_shrine_glass_c", "x": 3, "y": 7, "ore": "tideglass",
+             "hits": 3, "max_hits": 3},
+            {"id": "tide_shrine_glass_d", "x": 12, "y": 7, "ore": "tideglass",
+             "hits": 3, "max_hits": 3},
+            {"id": "tide_shrine_crystal_a", "x": 4, "y": 7, "ore": "crystal",
+             "hits": 3, "max_hits": 3},
+            {"id": "tide_shrine_crystal_b", "x": 11, "y": 7, "ore": "crystal",
+             "hits": 3, "max_hits": 3},
+        ],
+        "props": [
+            {"kind": "altar", "x": 7, "y": 4, "w": 2, "h": 3},
+            {"kind": "pool", "tiles": [[5, 8], [6, 9], [9, 9], [10, 8]]},
+            {"kind": "candles", "tiles": [[6, 5], [9, 5]]},
+        ],
     },
 }
 
@@ -1419,6 +2375,7 @@ SKIN_TONES = (("#f0c9a5", "#d9a680", "#b57c56"),
               ("#8d5f42", "#764c34", "#573323"),
               ("#f6d8bd", "#d8ac86", "#b07b57"))
 BLOCKED_TILES = set("THWbtshBG")
+INTERIOR_SCENES = ("mine", "cave", "catacombs", "forge", "tower")
 
 
 def npc_seed(npc):
@@ -1776,6 +2733,54 @@ MAPS["shrine"]["exits"][(7, 11)] = (
     "steppe_00", EXPANSION_LINKS["shrine_entry"][0], EXPANSION_LINKS["shrine_entry"][1])
 
 
+def link_mine_doors():
+    """Cut a rock door in each region wall and join it to a mine camp."""
+    links = (("steppe_02", "steppe_rustfall_camp"),
+             ("ridge_02", "ridge_bellcamp"),
+             ("saltglass_02", "saltglass_tidecamp"))
+    for region_mid, camp_mid in links:
+        m = MAPS[region_mid]
+        seen = set()
+        queue = [pos for pos in m["exits"]]
+        seen.update(queue)
+        while queue:
+            x, y = queue.pop()
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nx, ny = x + dx, y + dy
+                if not (0 <= nx < MAP_COLS and 0 <= ny < MAP_ROWS):
+                    continue
+                if (nx, ny) in seen or m["grid"][ny][nx] not in "GSPCE":
+                    continue
+                seen.add((nx, ny))
+                queue.append((nx, ny))
+        taken = {(n["x"], n["y"]) for n in m["npcs"]}
+        taken |= {(c["x"], c["y"]) for c in m["chests"]}
+        taken |= {(s["x"], s["y"]) for s in m["switches"]}
+        taken |= {(p["x"], p["y"]) for p in m.get("pickups", [])}
+        cut = None
+        for y in range(3, 9):
+            for inner in (13, 12, 11, 10):
+                if (inner, y) not in seen or (inner, y) in taken:
+                    continue
+                if any((x, y) in taken or (x, y) in m["exits"] for x in range(inner + 1, 16)):
+                    continue
+                row = list(m["grid"][y])
+                for x in range(inner + 1, 16):
+                    row[x] = "E" if x == 15 else "S"
+                m["grid"][y] = "".join(row)
+                cut = y
+                break
+            if cut is not None:
+                break
+        if cut is None:
+            raise RuntimeError(f"No mine door can be cut in {region_mid}.")
+        m["exits"][(15, cut)] = (camp_mid, 1, 5)
+        MAPS[camp_mid]["exits"][(0, 5)] = (region_mid, 14, cut)
+
+
+link_mine_doors()
+
+
 # ---------------- GEAR SETS ----------------
 # A smith of a region sells a matched blade and mail. Wear both to earn the set bonus.
 SET_WORDS = ["Oak", "Steppe", "Fen", "Ridge", "Tide", "Thorn",
@@ -1787,19 +2792,209 @@ GUILD_RANKS = [(0, "Recruit"), (12, "Runner"), (30, "Blade"), (55, "Warden"),
                (90, "Hound"), (140, "Master of the Hall")]
 
 MATERIALS = {"hide": "Hide", "spore": "Spore", "iron": "Iron Scrap",
-             "herb": "Bitterleaf", "ember": "Ember Dust"}
+             "herb": "Bitterleaf", "ember": "Ember Dust",
+             "copper": "Copper Ore", "ironore": "Iron Ore",
+             "silver": "Silver Ore", "goldore": "Gold Ore",
+             "crystal": "Moon Crystal", "emberstone": "Ember Stone",
+             "bellsilver": "Bellsilver", "tideglass": "Tideglass"}
 
 SHAPE_MAT = {"beast": "hide", "brute": "hide", "plant": "spore", "wisp": "herb",
              "knight": "iron", "dragon": "ember", "golem": "iron", "human": "iron"}
 
 RECIPES = [
     {"id": "salve", "name": "Crimson Salve", "need": {"herb": 2}, "gives": ("potion", 1),
+     "effect": "1 Crimson Potion",
      "text": "Two Bitterleaf steeped and boiled down. One potion."},
     {"id": "draught", "name": "Ether Draught", "need": {"ember": 1, "spore": 1},
-     "gives": ("ether", 1), "text": "Ember dust cut with spore juice. One ether."},
+     "gives": ("ether", 1), "effect": "1 Starlight Ether",
+     "text": "Ember dust cut with spore juice. One ether."},
     {"id": "tonic", "name": "Iron Tonic", "need": {"iron": 3}, "gives": ("max_hp", 3),
+     "effect": "+3 max HP",
      "text": "Three iron scraps boiled in the smith's water. +3 max HP, for good."},
+    {"id": "tempered", "name": "Tempered Edge", "need": {"ironore": 3, "copper": 2},
+     "gives": ("forge_atk", 1), "effect": "+1 ATK",
+     "text": "Mine ore folded into the blade. +1 ATK, for good."},
+    {"id": "silvered", "name": "Silvered Guard", "need": {"silver": 3, "ironore": 2},
+     "gives": ("forge_def", 1), "effect": "+1 DEF",
+     "text": "Silver washed over the mail. +1 DEF, for good."},
+    {"id": "crystal", "name": "Crystal Draught", "need": {"crystal": 1, "silver": 2},
+     "gives": ("max_mp", 6), "effect": "+6 max MP",
+     "text": "Moon crystal ground with silver dust. +6 max MP, for good."},
+    {"id": "goldleaf", "name": "Gold Leaf", "need": {"goldore": 2}, "gives": ("gold", 90),
+     "effect": "90 gold",
+     "text": "Two gold ore melted down at the guild smelter. 90 gold."},
+    {"id": "embersteel", "name": "Embersteel Edge", "need": {"emberstone": 2, "ironore": 3},
+     "gives": ("forge_atk", 2), "effect": "+2 ATK",
+     "text": "Ember stone folded into iron. +2 ATK, for good."},
+    {"id": "bellguard", "name": "Bellsilver Guard", "need": {"bellsilver": 2, "silver": 2},
+     "gives": ("forge_def", 2), "effect": "+2 DEF",
+     "text": "Silver and bellsilver washed over the mail. +2 DEF, for good."},
+    {"id": "tidecharm", "name": "Tideglass Charm", "need": {"tideglass": 2, "crystal": 1},
+     "gives": ("max_mp", 8), "effect": "+8 max MP",
+     "text": "Tideglass holds a small sea light. +8 max MP, for good."},
 ]
+
+# The workbench has ten rows, so the tenth one answers to 0.
+CRAFT_KEYS = "1234567890"
+
+# Ore from the abandoned mines. Name, colour, and a short name for the satchel.
+ORE_INFO = {
+    "copper": (MATERIALS["copper"], "#d97706", "Copper"),
+    "ironore": (MATERIALS["ironore"], "#94a3b8", "Iron Ore"),
+    "silver": (MATERIALS["silver"], "#e2e8f0", "Silver"),
+    "goldore": (MATERIALS["goldore"], "#facc15", "Gold"),
+    "crystal": (MATERIALS["crystal"], "#67e8f9", "Crystal"),
+    "emberstone": (MATERIALS["emberstone"], "#f97316", "Emberstone"),
+    "bellsilver": (MATERIALS["bellsilver"], "#93c5fd", "Bell"),
+    "tideglass": (MATERIALS["tideglass"], "#2dd4bf", "Tide"),
+}
+
+ORE_ORDER = ("copper", "ironore", "silver", "goldore", "crystal",
+             "emberstone", "bellsilver", "tideglass")
+
+# Three separate mines, each with its own miner, its own ore and its own story.
+# Step 0: not met. Step 1: gathering ore. Step 2: story done.
+MINE_STORIES = {
+    "rustfall": {
+        "title": "The Ember Vigil",
+        "giver_name": "Etta Vane",
+        "deep_name": "Survivor Nell", "deep_place": "the Sealed Seam",
+        "desc": "Meet Survivor Nell in the Sealed Seam, then bring 4 Ember Stone to Miner Etta Vane at Rustfall Camp.",
+        "ore": "emberstone", "need": 4,
+        "offer": [
+            "Rustfall burned for a year before we sealed it. The stone in the upper seam still holds that heat.",
+            "Below the shaft is the Cinder Hall, and below that the Sealed Seam. My brother Cade went into the deep with the last crew.",
+            "Find Survivor Nell in the Sealed Seam first. Then bring me 4 Ember Stone, and I will light the camp beacon.",
+        ],
+        "progress": [
+            "Four Ember Stones. Go east from the shaft into the Cinder Hall. The warm seams line the pillars.",
+            "Past the hall is the Sealed Seam. Survivor Nell keeps to the cold side of the seal. Find her.",
+            "The beacon is cold. It has been cold for sixty years.",
+        ],
+        "thanks": [
+            "Warm. Still warm after sixty years. The beacon will burn a week on this.",
+            "Take this ember charm. Cade wore it below. It holds a little of his fire.",
+        ],
+        "done": [
+            "The beacon is lit. If Cade is alive below, he will see it.",
+            "Nell sent word up from the Sealed Seam. She says the door still holds.",
+            "Rest by the fire, rogue. The road can wait one night.",
+        ],
+        "reward": {"max_hp": 20, "gold": 160, "exp": 150},
+        "reward_text": "+20 max HP, 160 G and 150 EXP",
+        "lore": [
+            ["The fire started in the lower seam. A lamp fell, they say. I say a lamp does not fall three ways at once.",
+             "Cade locked the door from the inside. The crew came out. He did not."],
+            ["Etta sits by the cold beacon every night. She does not eat. She listens.",
+             "The shaft clicks sometimes. Rock does not click, rogue."],
+            ["First light in this camp in sixty years. Cade would have liked the colour.",
+             "Etta ate a whole bowl. I have not seen that since the fire."],
+        ],
+        "ghost": [
+            ["Cold. The rock keeps the cold. Are you the relief crew?",
+             "No. The relief crew came and left. That was forty years ago."],
+            ["Etta sent you. She always sent other people down here.",
+             "Tell her the door held. Tell her that is the only thing I did right."],
+            ["The beacon. I can see it from the shaft.",
+             "Sixty years, and my sister still knows how to call me home."],
+        ],
+        "deep_lore": [
+            ["I was two days below when the fire turned. I live on the cold side of the seal now. There is air enough.",
+             "Do not open the door. I mean it, rogue. The dark behind it is not empty."],
+            ["You came down the long way. Most turn back at the furnace.",
+             "Tell Etta the door held. Tell her that is the only thing I did right."],
+            ["The beacon light reaches the seal. The letters on it glow red.",
+             "Some doors should stay shut. I am glad this one did."],
+        ],
+    },
+    "bell": {
+        "title": "The Bell That Would Not Ring",
+        "giver_name": "Senn, Bell-warden",
+        "deep_name": "the Listener", "deep_place": "the Bell Heart",
+        "desc": "Meet the Listener in the Bell Heart, then bring 4 Bellsilver to Bell-warden Senn at the Hollow Bell.",
+        "ore": "bellsilver", "need": 4,
+        "offer": [
+            "The bell at the shaft mouth cracked the night the crew left. The ridge has been quiet since.",
+            "The shaft opens into the Ringing Gallery. Below it is the Bell Heart, where the old bell hangs.",
+            "Find the Listener in the Bell Heart first. Then bring me 4 Bellsilver, and I will cast the bell whole again.",
+        ],
+        "progress": [
+            "Four Bellsilver. Go east from the shaft into the Ringing Gallery. The seam near the inner wall rings loudest.",
+            "The Bell Heart is below the gallery. The Listener keeps it. Find her.",
+        ],
+        "thanks": [
+            "It rings true in the mold. Listen. That is the note. That is the note they followed.",
+            "Take this tuning pin. Steel from the first pour. Strike it when the dark gets loud.",
+        ],
+        "done": [
+            "The bell hangs whole. If they hear it, they will come up.",
+            "The Listener sent word up from the Bell Heart. She says the crew is not there. She also says the bell rang once on its own.",
+            "If they do not come, at least the ridge will have its voice back.",
+        ],
+        "reward": {"forge_atk": 2, "gold": 180, "exp": 160},
+        "reward_text": "+2 ATK (permanent), 180 G and 160 EXP",
+        "lore": [
+            ["Senn talks to the bell. The bell does not talk back. I have checked.",
+             "The crew left in the night. No pack, no pay, no goodbyes. I kept the ledger, so I remember."],
+            ["The ringing is louder at night. Senn says it is the seam. A seam should not know your name.",
+             "I keep the ledger open on the crew page. Names make the days shorter."],
+            ["The bell rang at dawn. No hand touched it. Senn went white. Do not tell him I saw.",
+             "The ledger is closed now. That is either an end or a start. I cannot tell which."],
+        ],
+        "deep_lore": [
+            ["The old bell has no tongue. It still rings. I listen so the others do not have to.",
+             "The crew did not leave by the shaft. I would have heard the door."],
+            ["Senn still waits by the cold mold. The ridge is listening for a note he cannot make.",
+             "Do not strike the walls at the same time. The note adds up."],
+            ["The note came back changed. It is not a call any more. It is a warning.",
+             "I will stay and listen. Someone must tell the ridge it is not alone."],
+        ],
+    },
+    "tide": {
+        "title": "The Drowned Name",
+        "giver_name": "Perrin, tide-miner",
+        "deep_name": "the Drowned Keeper", "deep_place": "the Drowned Shrine",
+        "desc": "Meet the Drowned Keeper in the Drowned Shrine, then bring 4 Tideglass to tide-miner Perrin at Glasswake.",
+        "ore": "tideglass", "need": 4,
+        "offer": [
+            "Glasswake floods twice a day. The old crew sealed the lower gallery and let the pumps rust.",
+            "East of the green seam is the Flooded Gallery. Below it is the Drowned Shrine, where my mother cut her name.",
+            "Find the Drowned Keeper in the Drowned Shrine first. Then bring me 4 Tideglass for the lamp.",
+        ],
+        "progress": [
+            "Four Tideglass. Go east from the green seam into the Flooded Gallery. The pools are shallow. The pools are safe. Mostly.",
+            "Past the gallery is the Drowned Shrine. The Drowned Keeper tends it. Find her.",
+            "The lamp is dark. The gallery is waiting.",
+        ],
+        "thanks": [
+            "It burns green and steady. My mother would have called that bad luck. She was right about most things.",
+            "Take this sea-glass token. It holds a little light for the way back.",
+        ],
+        "done": [
+            "The lamp is lit. At the next low tide, I go down.",
+            "The Drowned Keeper sent word up from the shrine. She says the letters under the water are a name after all.",
+            "If you are still here, come with me. I would like a witness.",
+        ],
+        "reward": {"max_mp": 15, "ethers": 3, "gold": 200, "exp": 180},
+        "reward_text": "+15 max MP, 3 Starlight Ethers, 200 G and 180 EXP",
+        "lore": [
+            ["The old chart says the lower gallery is natural. A sea cave. The mine just widened it.",
+             "The wall has letters under the water. Older than the mine. Older than the harbour."],
+            ["The tide chart is wrong by an hour since the dragon woke. I have stopped trusting the moon.",
+             "Perrin has stopped too. He trusts the lamp. He trusts you."],
+            ["The lamp is burning. At low tide the letters will show.",
+             "I hope they say a name. I am afraid they say a warning."],
+        ],
+        "deep_lore": [
+            ["The water took the shrine first. I stayed to keep the names dry. There are many names.",
+             "The tide does not follow the moon any more. It follows the bell. Can you hear it?"],
+            ["Perrin still has no light. Good. The deep things follow an open flame.",
+             "Tell him to wait for the low tide. The moon has stopped answering."],
+            ["The name is Perrin's mother. She wrote it before the flood. The shrine remembers her.",
+             "The lamp is steady now. The sea has stopped listening."],
+        ],
+    },
+}
 
 LORE_GROUPS = [
     ("beasts", "Beasts", ("a4_", "bestiary")),
@@ -8930,6 +10125,9 @@ class RogueNanniGame:
         self.event_choice = None
         self.event = None
         self.mats = {}
+        self.ore_mined = 0
+        self.mine_stories = {key: 0 for key in MINE_STORIES}
+        self.mine_seen = set()
         self.room_owned = False
         self.bed_phase = -1
         self.deeds_paid = set()
@@ -9061,6 +10259,16 @@ class RogueNanniGame:
             p["ethers"] += reward["ethers"]
         if reward.get("crit"):
             p["crit"] = min(0.60, p["crit"] + reward["crit"])
+        if reward.get("max_hp"):
+            p["max_hp"] += reward["max_hp"]
+            p["hp"] += reward["max_hp"]
+        if reward.get("max_mp"):
+            p["max_mp"] += reward["max_mp"]
+            p["mp"] += reward["max_mp"]
+        if reward.get("forge_atk"):
+            self.forged["atk"] += reward["forge_atk"]
+        if reward.get("forge_def"):
+            self.forged["def"] += reward["forge_def"]
         if reward.get("weapon"):
             wname, watk = reward["weapon"]
             self.set_gear("weapon", f"{wname} (+{watk} ATK)", watk)
@@ -9078,10 +10286,11 @@ class RogueNanniGame:
 
     # ---------------- EXPANSION SIDE QUESTS ----------------
     def side_quest_total(self):
-        return len(QUESTS) + len(EXPANSION_QUESTS)
+        return len(QUESTS) + len(EXPANSION_QUESTS) + len(MINE_STORIES)
 
     def side_quests_done(self):
-        return self.quests_done() + sum(1 for q in self.exp_quests.values() if q["state"] == "done")
+        stories = sum(1 for step in self.mine_stories.values() if step >= 2)
+        return self.quests_done() + sum(1 for q in self.exp_quests.values() if q["state"] == "done") + stories
 
     def chest_opened(self, cid):
         for m in MAPS.values():
@@ -9380,7 +10589,7 @@ class RogueNanniGame:
             self.canvas.create_rectangle(x1, y1, x2, y1 + depth, fill="#02060d", outline="", stipple="gray12")
             self.canvas.create_rectangle(x1, y2 - depth, x2, y2, fill="#02060d", outline="", stipple="gray12")
 
-    def draw_tile(self, ch, x1, y1, water=False, gate_open=False):
+    def draw_tile(self, ch, x1, y1, water=False, gate_open=False, tint=None):
         x2, y2 = x1 + TILE_SIZE, y1 + TILE_SIZE
         n = (x1 * 7 + y1 * 13) // TILE_SIZE
         if ch == "G":
@@ -9534,7 +10743,7 @@ class RogueNanniGame:
                                         fill="#3f8caa", width=2)
                 self.canvas.create_oval(x1 + 30, y1 + 6, x1 + 34, y1 + 9, fill="#a5d8e6", outline="")
             else:
-                self.tile_base(x1, y1, "#3c4659")
+                self.tile_base(x1, y1, mix_color("#3c4659", tint, 0.32) if tint else "#3c4659")
                 for row in range(3):
                     yy = y1 + row * 16
                     self.canvas.create_line(x1, yy, x2, yy, fill="#2a323d", width=2)
@@ -9543,7 +10752,7 @@ class RogueNanniGame:
                         self.canvas.create_line(x1 + bx, yy, x1 + bx, yy + 16, fill="#2a323d")
                 self.canvas.create_line(x1 + 2, y1 + 2, x1 + 2, y1 + 14, fill="#4b5670")
         elif ch == "S":
-            self.tile_base(x1, y1, "#6f7a89")
+            self.tile_base(x1, y1, mix_color("#6f7a89", tint, 0.30) if tint else "#6f7a89")
             self.canvas.create_line(x1, y1 + 24, x2, y1 + 24, fill="#55606e", width=2)
             self.canvas.create_line(x1 + 16, y1, x1 + 16, y1 + 24, fill="#55606e")
             self.canvas.create_line(x1 + 34, y1 + 24, x1 + 34, y2, fill="#55606e")
@@ -10321,13 +11530,35 @@ class RogueNanniGame:
         gate_open = bool(self.flags["talked_elder"])
         self.house_style = mdata.get("house_style") or HOUSE_STYLES[0]
 
+        tint = mdata.get("tint")
         for r in range(MAP_ROWS):
             for c in range(MAP_COLS):
-                self.draw_tile(grid[r][c], c * TILE_SIZE, r * TILE_SIZE, water=water, gate_open=gate_open)
+                self.draw_tile(grid[r][c], c * TILE_SIZE, r * TILE_SIZE, water=water,
+                               gate_open=gate_open, tint=tint)
 
         # Soft frame around the play field
         self.canvas.create_rectangle(0, 0, WIN_W - 1, VIEW_H - 1, fill="", outline="#02060d", width=4)
         self.draw_vignette(0, 0, WIN_W, VIEW_H)
+
+        # Big landmarks give each mine its own face.
+        self.draw_mine_props(mdata)
+
+        # A timber frame marks a door that leads into a mine.
+        for (ex, ey), (dest, _dx, _dy) in mdata["exits"].items():
+            if MAPS.get(dest, {}).get("scene") != "mine":
+                continue
+            sx, sy = ex * TILE_SIZE, ey * TILE_SIZE
+            beam, dark = "#7c4a1e", "#3f2410"
+            self.canvas.create_rectangle(sx + 2, sy + 2, sx + 9, sy + 46,
+                                         fill=beam, outline=dark, width=1)
+            self.canvas.create_rectangle(sx + 39, sy + 2, sx + 46, sy + 46,
+                                         fill=beam, outline=dark, width=1)
+            self.canvas.create_rectangle(sx + 1, sy + 1, sx + 47, sy + 8,
+                                         fill=beam, outline=dark, width=1)
+            self.round_rect(sx + 8, sy + 32, sx + 40, sy + 45, 5,
+                            fill="#0b1424", outline="#f6c453", width=1)
+            self.canvas.create_text(sx + 24, sy + 38, text="MINE", fill="#f6c453",
+                                    font=("Segoe UI", 6, "bold"))
 
         # Draw Switches
         for sw in mdata["switches"]:
@@ -10349,6 +11580,36 @@ class RogueNanniGame:
             self.canvas.create_rectangle(cx + 8, cy + 12, cx + 40, cy + 23, fill=lid, outline="#2b1a08", width=2)
             self.canvas.create_line(cx + 10, cy + 15, cx + 38, cy + 15, fill=lighten(lid, 0.25))
             self.canvas.create_rectangle(cx + 21, cy + 21, cx + 27, cy + 30, fill="#fde68a", outline="#78350f")
+
+        # Draw ore seams. They sit in the rock walls, where the pick can reach them.
+        for vein in mdata.get("ore_veins", []):
+            vx, vy = vein["x"] * TILE_SIZE, vein["y"] * TILE_SIZE
+            _ore_name, ore_color, _ore_short = ORE_INFO[vein["ore"]]
+            spent = vein.get("hits", 0) <= 0
+            self.canvas.create_oval(vx + 5, vy + 34, vx + 43, vy + 46,
+                                    fill="#020617", outline="", stipple="gray50")
+            body = "#4b5563" if spent else "#525b69"
+            if spent:
+                self.canvas.create_polygon(vx + 8, vy + 42, vx + 12, vy + 26, vx + 24, vy + 16,
+                                           vx + 38, vy + 24, vx + 41, vy + 42,
+                                           fill=body, outline="#1f2937", width=2)
+                self.canvas.create_line(vx + 17, vy + 38, vx + 24, vy + 28,
+                                        vx + 30, vy + 37, fill="#374151", width=2)
+            else:
+                self.canvas.create_polygon(vx + 6, vy + 42, vx + 10, vy + 24, vx + 23, vy + 13,
+                                           vx + 36, vy + 20, vx + 42, vy + 42,
+                                           fill=body, outline="#1f2937", width=2)
+                self.canvas.create_polygon(vx + 13, vy + 36, vx + 18, vy + 22, vx + 27, vy + 18,
+                                           vx + 34, vy + 27, vx + 32, vy + 39,
+                                           fill="#6b7686", outline="")
+                for ax, ay, bx2, by2 in ((vx + 16, vy + 37, vx + 23, vy + 24),
+                                         (vx + 23, vy + 25, vx + 29, vy + 33),
+                                         (vx + 28, vy + 34, vx + 35, vy + 26)):
+                    self.canvas.create_line(ax, ay, bx2, by2, fill=ore_color, width=3)
+                self.canvas.create_oval(vx + 20, vy + 23, vx + 26, vy + 29,
+                                        fill=lighten(ore_color, 0.45), outline=ore_color)
+                self.canvas.create_oval(vx + 30, vy + 33, vx + 35, vy + 38,
+                                        fill=lighten(ore_color, 0.35), outline="")
 
         if mdata.get("book") and mdata.get("book_tile"):
             bx, by = mdata["book_tile"]
@@ -10383,6 +11644,11 @@ class RogueNanniGame:
                 look = self.face_dir(npc["x"], npc["y"], self.player["x"], self.player["y"])
             else:
                 look = npc.get("dir", 0)
+            if npc.get("who") == "ghost":
+                self.canvas.create_oval(nx + 8, ny + 35, nx + 40, ny + 45,
+                                        fill="#cbd5e1", outline="", stipple="gray25")
+                for gx, gy in ((nx + 8, ny + 6), (nx + 37, ny + 13), (nx + 15, ny - 2)):
+                    self.canvas.create_oval(gx, gy, gx + 3, gy + 3, fill="#cbd5e1", outline="")
             size = (64, 64) if fname.startswith("$") else (48, 48)
             self.draw_figure(nx + 24, ny + 26, npc["color"], scale=0.95, facing=look,
                              hair=npc_hair(npc), skin=npc_skin(npc))
@@ -10396,6 +11662,16 @@ class RogueNanniGame:
                         self.canvas.create_text(nx + 40, ny + 4, text="!", fill="#facc15", font=("Segoe UI", 14, "bold"))
                     elif st == "locked":
                         self.canvas.create_text(nx + 40, ny + 4, text="?", fill="#c084fc", font=("Segoe UI", 12, "bold"))
+
+            if npc.get("talk") == "mine_story" and npc.get("mine") in self.mine_stories:
+                story = MINE_STORIES[npc["mine"]]
+                step = self.mine_stories[npc["mine"]]
+                if step == 0:
+                    self.canvas.create_text(nx + 40, ny + 4, text="?", fill="#c084fc",
+                                            font=("Segoe UI", 12, "bold"))
+                elif step == 1 and self.mats.get(story["ore"], 0) >= story["need"]:
+                    self.canvas.create_text(nx + 40, ny + 4, text="!", fill="#facc15",
+                                            font=("Segoe UI", 14, "bold"))
 
             if npc.get("talk") == "innkeeper":
                 self.round_rect(nx + 27, ny - 8, nx + 45, ny + 8, 5, fill="#0b1424",
@@ -10429,6 +11705,21 @@ class RogueNanniGame:
         px, py = self.player["x"] * TILE_SIZE, self.player["y"] * TILE_SIZE
         self.draw_figure(px + 24, py + 26, "#6366f1", accent="#fbbf24", scale=1.05, hero=True,
                          facing=self.player["dir"])
+
+        # The mining prompt goes over the field, so the player and the rock cannot hide it.
+        face_dx, face_dy = {0: (0, 1), 1: (-1, 0), 2: (1, 0), 3: (0, -1)}[self.player["dir"]]
+        for vein in mdata.get("ore_veins", []):
+            if (vein["x"], vein["y"]) != (self.player["x"] + face_dx,
+                                            self.player["y"] + face_dy):
+                continue
+            if vein.get("hits", 0) <= 0:
+                continue
+            _ore_name, ore_color, _ore_short = ORE_INFO[vein["ore"]]
+            vx, vy = vein["x"] * TILE_SIZE, vein["y"] * TILE_SIZE
+            self.round_rect(vx - 6, vy, vx + 54, vy + 15, 7,
+                            fill="#0b1424", outline=ore_color, width=1)
+            self.canvas.create_text(vx + 24, vy + 8, text="MINE [SPACE]",
+                                    fill=ore_color, font=("Segoe UI", 7, "bold"))
 
         # Top Location Banner
         for i in range(3):
@@ -10524,6 +11815,7 @@ class RogueNanniGame:
             "Danger bar: wild foes are near",
             "Z badge: inn     hammer: smith",
             "G badge: traveling merchant",
+            "Ore seams: face one, press Space",
         ]
         right = [
             "BATTLE",
@@ -10891,6 +12183,11 @@ class RogueNanniGame:
                 self.interact_with_npc(npc)
                 return
 
+        for vein in mdata.get("ore_veins", []):
+            if vein["x"] == tx and vein["y"] == ty:
+                self.mine_vein(vein)
+                return
+
         for ch in mdata["chests"]:
             if ch["x"] == tx and ch["y"] == ty:
                 self.open_chest(ch)
@@ -10913,6 +12210,30 @@ class RogueNanniGame:
                 self.start_dialogue([
                     ("Shelf", None, "Jars, folded cloth and one cracked cup. No book here."),
                 ])
+
+    def mine_vein(self, vein):
+        if vein.get("hits", 0) <= 0:
+            self.start_dialogue([("Mine", None,
+                                  "This seam is spent. Only broken rock is left here.")])
+            return
+        ore = vein["ore"]
+        ore_name, _ore_color, _ore_short = ORE_INFO[ore]
+        vein["hits"] = max(0, vein.get("hits", 1) - 1)
+        amount = random.randint(1, 2)
+        if random.random() < 0.18:
+            amount += 1
+        self.mats[ore] = self.mats.get(ore, 0) + amount
+        self.ore_mined += amount
+        self.render_map()
+        lines = [("Mining", None,
+                  f"You work the {ore_name.lower()} seam. +{amount} {ore_name}.")]
+        if vein["hits"] <= 0:
+            lines.append(("Mining", None, "The seam crumbles. Nothing is left here."))
+        else:
+            left = vein["hits"]
+            lines.append(("Mining", None,
+                          f"The seam has {left} good blow{'s' if left > 1 else ''} left."))
+        self.start_dialogue(lines)
 
     def collect_pickup(self, pk):
         pk["taken"] = True
@@ -10942,6 +12263,9 @@ class RogueNanniGame:
         elif ch["reward_type"] == "armor":
             self.set_gear("armor", f"{ch['reward_name']} (+{ch['reward_def']} DEF)",
                           ch["reward_def"])
+        elif ch["reward_type"] == "ore":
+            for ore_key, ore_amount in ch.get("ore", {}).items():
+                self.mats[ore_key] = self.mats.get(ore_key, 0) + ore_amount
 
         self.render_map()
         lines = [("Treasure", None, ch["text"])]
@@ -10983,6 +12307,13 @@ class RogueNanniGame:
         name = npc["name"]
 
         self.talked.add(npc["id"])
+        if tid in ("mine_story", "mine_lore"):
+            self.check_main_progress()
+            if tid == "mine_story":
+                self.mine_story_talk(npc)
+            else:
+                self.mine_lore_talk(npc)
+            return
         if npc["talk"] == "citizen_talk":
             self.check_main_progress()
             self.start_dialogue([(name, face, npc.get("line", "Safe roads to you, rogue."))])
@@ -11193,6 +12524,56 @@ class RogueNanniGame:
                 lines = [(name, face, "...")]
             self.start_dialogue(lines)
 
+    # ---------------- MINE STORIES ----------------
+    def mine_story_talk(self, npc):
+        """The miner at each separate mine: offer, gather, reward, done."""
+        key = npc.get("mine")
+        story = MINE_STORIES[key]
+        step = self.mine_stories.get(key, 0)
+        name, face = npc["name"], npc["face"]
+        if step == 0:
+            self.mine_stories[key] = 1
+            lines = [(name, face, text) for text in story["offer"]]
+            lines.append(("Quest Log", None, f"New story: {story['title']}."))
+        elif step == 1:
+            have = self.mats.get(story["ore"], 0)
+            seen = key in self.mine_seen
+            if have >= story["need"] and seen:
+                self.mats[story["ore"]] -= story["need"]
+                self.mine_stories[key] = 2
+                lines = [(name, face, text) for text in story["thanks"]]
+                lines.append(("Quest Log", None,
+                              f"Story complete: {story['title']}! You receive {story['reward_text']}."))
+                lines += self.apply_reward(story["reward"])
+            else:
+                lines = [(name, face, text) for text in story["progress"]]
+                if not seen:
+                    lines.append((name, face,
+                                  f"Go down and find {story['deep_name']} in {story['deep_place']}. I will not take the ore before that."))
+                short = ORE_INFO[story["ore"]][2]
+                lines.append(("System", None,
+                              f"{short}: {min(have, story['need'])}/{story['need']}."))
+        else:
+            lines = [(name, face, text) for text in story["done"]]
+        self.start_dialogue(lines)
+
+    def mine_lore_talk(self, npc):
+        """The second voice at a mine. The words change as the story moves."""
+        key = npc.get("mine")
+        story = MINE_STORIES[key]
+        step = max(0, min(2, self.mine_stories.get(key, 0)))
+        who = npc.get("who")
+        if who == "ghost":
+            table = story.get("ghost")
+        elif who == "deep":
+            table = story.get("deep_lore")
+        else:
+            table = story.get("lore")
+        texts = table[step] if table else ["..."]
+        if who == "deep":
+            self.mine_seen.add(key)
+        self.start_dialogue([(npc["name"], npc["face"], text) for text in texts])
+
     # ---------------- DIALOGUE BOX ----------------
     def start_dialogue(self, lines, on_complete=None):
         self.mode = "dialogue"
@@ -11244,6 +12625,22 @@ class RogueNanniGame:
         )
 
     # ---------------- BAG / INVENTORY ----------------
+    def ore_lines(self):
+        """The ore in the satchel, split into short lines so it never runs off the panel."""
+        parts = [f"{ORE_INFO[k][2]} x{self.mats.get(k, 0)}" for k in ORE_ORDER
+                 if self.mats.get(k, 0)]
+        if not parts:
+            return ["Ore: none"]
+        rows, cur = [], ""
+        for part in parts:
+            if cur and len(cur) + 3 + len(part) > 48:
+                rows.append(cur)
+                cur = part
+            else:
+                cur = (cur + "  " + part) if cur else part
+        rows.append(cur)
+        return ["Ore: " + rows[0]] + ["       " + row for row in rows[1:]]
+
     def open_inventory(self):
         self.mode = "inventory"
         self.render_map()
@@ -11260,6 +12657,7 @@ class RogueNanniGame:
             f"Armor: {p['armor']}",
             f"Gold: {p['gold']} G",
             f"Quest Items: Moonpetal Herb x{self.items.get('moonpetal', 0)}  |  Lost Cargo x{self.items.get('cargo', 0)}",
+            *self.ore_lines(),
             f"Trophies: {len(self.trophies)}/{len(REGION_BOSSES)}  {self.trophy_line()}",
             "",
             f"[1] Use Crimson Potion ({p['potions']} left) — Restores 55 HP",
@@ -11275,7 +12673,25 @@ class RogueNanniGame:
 
     # ---------------- QUEST LOG ----------------
     def side_quest_entries(self):
+        # The three mine stories come first, so a new story is easy to find.
         entries = []
+        for key, story in MINE_STORIES.items():
+            step = self.mine_stories.get(key, 0)
+            if step == 0:
+                continue
+            if step >= 2:
+                entries.append((story["title"], story["desc"], story["giver_name"],
+                                "done", "complete"))
+            else:
+                have = self.mats.get(story["ore"], 0)
+                met = key in self.mine_seen
+                state = "ready" if have >= story["need"] and met else "active"
+                short = ORE_INFO[story["ore"]][2]
+                if not met:
+                    prog = f"meet {story['deep_name']}"
+                else:
+                    prog = f"{min(have, story['need'])}/{story['need']} {short}"
+                entries.append((story["title"], story["desc"], story["giver_name"], state, prog))
         for qid, qd in QUESTS.items():
             st = self.quest_state(qid)
             if st == "locked":
@@ -11298,7 +12714,7 @@ class RogueNanniGame:
         pages = 2 + side_pages
         self.quest_page = max(0, min(self.quest_page, pages - 1))
 
-        self.panel(70, 50, WIN_W - 70, VIEW_H - 20, fill="#080f1c", outline="#7e22ce", radius=18, width=3)
+        self.panel(70, 66, WIN_W - 70, VIEW_H - 20, fill="#080f1c", outline="#7e22ce", radius=18, width=3)
         self.canvas.create_text(WIN_W // 2, 82, text="QUEST LOG", fill="#c084fc",
                                 font=("Georgia", 16, "bold"))
         self.canvas.create_line(WIN_W // 2 - 150, 108, WIN_W // 2 + 150, 108, fill="#7e22ce", width=2)
@@ -12061,8 +13477,11 @@ class RogueNanniGame:
             chests = [c["id"] for c in m["chests"] if c["opened"]]
             switches = [s["id"] for s in m["switches"] if s["active"]]
             pickups = [pk["id"] for pk in m.get("pickups", []) if pk.get("taken")]
-            if chests or switches or pickups:
-                map_state[mid] = {"chests": chests, "switches": switches, "pickups": pickups}
+            veins = {v["id"]: v["hits"] for v in m.get("ore_veins", [])
+                     if v.get("hits", 0) < v.get("max_hits", 3)}
+            if chests or switches or pickups or veins:
+                map_state[mid] = {"chests": chests, "switches": switches,
+                                  "pickups": pickups, "veins": veins}
         return {
             "version": 1,
             "player": dict(self.player),
@@ -12091,6 +13510,9 @@ class RogueNanniGame:
             "steps_day": self.steps_day,
             "last_event_map": self.last_event_map,
             "mats": dict(self.mats),
+            "ore_mined": self.ore_mined,
+            "mine_stories": dict(self.mine_stories),
+            "mine_seen": sorted(self.mine_seen),
             "room_owned": self.room_owned,
             "bed_phase": self.bed_phase,
             "deeds_paid": sorted(self.deeds_paid),
@@ -12187,6 +13609,11 @@ class RogueNanniGame:
         self.steps_day = int(data.get("steps_day", 0))
         self.last_event_map = data.get("last_event_map")
         self.mats = {str(k): int(v) for k, v in data.get("mats", {}).items()}
+        self.ore_mined = int(data.get("ore_mined", 0))
+        saved_stories = data.get("mine_stories", {})
+        for key in MINE_STORIES:
+            self.mine_stories[key] = max(0, min(2, int(saved_stories.get(key, 0))))
+        self.mine_seen = {k for k in data.get("mine_seen", []) if k in MINE_STORIES}
         self.room_owned = bool(data.get("room_owned", False))
         self.bed_phase = int(data.get("bed_phase", -1))
         self.deeds_paid = set(data.get("deeds_paid", []))
@@ -12210,6 +13637,8 @@ class RogueNanniGame:
                 sw["active"] = False
             for pk in m.get("pickups", []):
                 pk["taken"] = False
+            for v in m.get("ore_veins", []):
+                v["hits"] = v.get("max_hits", 3)
         for mid, st in data.get("maps", {}).items():
             m = MAPS.get(mid)
             if not m:
@@ -12223,6 +13652,13 @@ class RogueNanniGame:
             for pk in m.get("pickups", []):
                 if pk["id"] in st.get("pickups", []):
                     pk["taken"] = True
+            saved_veins = st.get("veins", {})
+            if isinstance(saved_veins, list):     # an early 3.2 save held only spent ids
+                saved_veins = {vid: 0 for vid in saved_veins}
+            for v in m.get("ore_veins", []):
+                if v["id"] in saved_veins:
+                    hits = int(saved_veins[v["id"]])
+                    v["hits"] = max(0, min(v.get("max_hits", 3), hits))
         if self.flags["gate_open"]:
             MAPS["castle"]["grid"][7] = "WSSSSSSCCSSSSSSW"
 
@@ -12275,6 +13711,8 @@ class RogueNanniGame:
         if self.mode != "map" or self._event_open:
             return
         if MAPS[self.current_map]["encounter_rate"] <= 0:
+            return
+        if MAPS[self.current_map].get("scene") in INTERIOR_SCENES:
             return
         if self.current_map == self.last_event_map:
             return
@@ -12744,6 +14182,8 @@ class RogueNanniGame:
             ("Rematch", self.rematch_wins >= 1, f"{self.rematch_wins}/1 rematches won"),
             ("Old Feud", self.rematch_wins >= 10, f"{self.rematch_wins}/10 rematches won"),
             ("Path Chosen", bool(self.path), self.path_name()),
+            ("Pick and Shale", self.ore_mined >= 1, f"{self.ore_mined} ore mined"),
+            ("Deep Seam", self.ore_mined >= 40, f"{self.ore_mined}/40 ore mined"),
             ("Forgehand", forged >= 1, f"forged +{forged}"),
             ("Master Smith", forged >= 10, f"forged +{forged}/+10"),
             ("Set Piece", bool(sets), f"{sets or 'no'} set worn"),
@@ -12766,6 +14206,9 @@ class RogueNanniGame:
             ("Gentle Road", self.difficulty == 0, DIFFICULTY_NAMES[self.difficulty]),
             ("Full Pack", len(self.stash) >= 3, f"{len(self.stash)}/3 old pieces"),
             ("Every Book Twice", books >= 100 and returned >= 10, "library complete"),
+            ("Three Lamps", sum(1 for step in self.mine_stories.values() if step >= 2)
+             >= len(MINE_STORIES),
+             f"{sum(1 for step in self.mine_stories.values() if step >= 2)}/{len(MINE_STORIES)} mine stories"),
         ]
         return rows
 
@@ -13235,9 +14678,9 @@ class RogueNanniGame:
             self.canvas.create_text(x1 + 12, y1 + 38, anchor="w", text=note, fill="#94a3b8",
                                     font=("Segoe UI", 8))
 
-        mats = "   ".join(f"{MATERIALS[k]}: {v}" for k, v in sorted(self.mats.items()))             or "No materials yet. Foes drop them."
-        self.canvas.create_text(WIN_W // 2, 300, text=mats, fill="#cbd5e1",
-                                font=("Segoe UI", 9))
+        self.canvas.create_text(WIN_W // 2, 300, text=self.mats_line(), fill="#cbd5e1",
+                                font=("Segoe UI", 8), width=WIN_W - 240,
+                                justify="center")
         self.canvas.create_text(WIN_W // 2, 326,
                                 text=f"Bounties paid: {sum(self.bounty_wins.values())}    "
                                      f"Rematches: {self.rematch_wins}    "
@@ -13287,6 +14730,16 @@ class RogueNanniGame:
     def can_craft(self, recipe):
         return all(self.mats.get(k, 0) >= n for k, n in recipe["need"].items())
 
+    def mats_line(self):
+        """A short list of the materials you carry, so the line fits the panel."""
+        short = {"hide": "Hide", "spore": "Spore", "iron": "Iron Scrap",
+                 "herb": "Leaf", "ember": "Ember Dust"}
+        parts = [f"{ORE_INFO[k][2] if k in ORE_INFO else short.get(k, MATERIALS.get(k, k))} {v}"
+                 for k, v in sorted(self.mats.items()) if v]
+        if not parts:
+            return "Materials: none yet. Foes drop them; mine seams give ore."
+        return "Materials: " + "   ".join(parts)
+
     def open_craft(self):
         self.render_map()
         self.mode = "craft"
@@ -13294,30 +14747,32 @@ class RogueNanniGame:
                    radius=18, width=3)
         self.canvas.create_text(WIN_W // 2, 100, text="THE WORKBENCH", fill="#67e8f9",
                                 font=("Georgia", 16, "bold"))
-        mats = "   ".join(f"{MATERIALS[k]}: {v}" for k, v in sorted(self.mats.items()))             or "No materials yet. Foes drop them."
-        self.canvas.create_text(WIN_W // 2, 124, text=mats, fill="#cbd5e1",
-                                font=("Segoe UI", 9))
+        self.canvas.create_text(WIN_W // 2, 120, text=self.mats_line(), fill="#cbd5e1",
+                                font=("Segoe UI", 7), width=WIN_W - 200,
+                                justify="center")
         for i, rec in enumerate(RECIPES):
-            y = 160 + i * 76
+            y = 148 + i * 30
             ok = self.can_craft(rec)
-            self.round_rect(120, y, WIN_W - 120, y + 62, 12,
+            self.round_rect(120, y, WIN_W - 120, y + 27, 9,
                             fill="#10241f" if ok else "#161a20",
                             outline="#22c55e" if ok else "#334155", width=2)
             cost = ", ".join(f"{MATERIALS[k]} x{n}" for k, n in rec["need"].items())
-            self.canvas.create_text(140, y + 18, anchor="w",
-                                    text=f"[{i + 1}]  {rec['name']}", fill="#f8fafc",
-                                    font=("Segoe UI", 10, "bold"))
-            self.canvas.create_text(140, y + 38, anchor="w", text=cost, fill="#94a3b8",
-                                    font=("Segoe UI", 8))
-            self.canvas.create_text(WIN_W - 140, y + 30, anchor="e",
-                                    text=("ready" if ok else "need more"),
+            self.canvas.create_text(136, y + 9, anchor="w",
+                                    text=f"[{CRAFT_KEYS[i]}]  {rec['name']}", fill="#f8fafc",
+                                    font=("Segoe UI", 8, "bold"))
+            self.canvas.create_text(136, y + 20, anchor="w", text=cost, fill="#94a3b8",
+                                    font=("Segoe UI", 7))
+            self.canvas.create_text(WIN_W - 136, y + 14, anchor="e",
+                                    text=f"{rec.get('effect', '')}  |  "
+                                         f"{'ready' if ok else 'need more'}",
                                     fill="#4ade80" if ok else "#f87171",
-                                    font=("Consolas", 9, "bold"))
+                                    font=("Segoe UI", 8, "bold"))
         if self.craft_msg:
-            self.canvas.create_text(WIN_W // 2, 400, text=self.craft_msg, fill="#facc15",
-                                    font=("Segoe UI", 9, "bold"))
-        self.canvas.create_text(WIN_W // 2, VIEW_H - 116,
-                                text="[1]-[3] make an item   [ESC] back to the hall",
+            self.canvas.create_text(WIN_W // 2, 452, text=self.craft_msg, fill="#facc15",
+                                    font=("Segoe UI", 9, "bold"), width=WIN_W - 300,
+                                    justify="center")
+        self.canvas.create_text(WIN_W // 2, 470,
+                                text="[1-9] and [0] make an item   [ESC] back to the hall",
                                 fill="#94a3b8", font=("Segoe UI", 9, "italic"))
 
     def do_craft(self, idx):
@@ -13338,6 +14793,15 @@ class RogueNanniGame:
         elif what == "max_hp":
             self.player["max_hp"] += amount
             self.player["hp"] += amount
+        elif what == "max_mp":
+            self.player["max_mp"] += amount
+            self.player["mp"] += amount
+        elif what == "forge_atk":
+            self.forged["atk"] += amount
+        elif what == "forge_def":
+            self.forged["def"] += amount
+        elif what == "gold":
+            self.player["gold"] += amount
         self.craft_msg = f"Made {rec['name']}. " + rec["text"].split(".")[-2].strip() + "."
         self.open_craft()
 
@@ -13407,6 +14871,8 @@ class RogueNanniGame:
     def weather_here(self):
         """Weather is settled per map and hour, so it does not flicker."""
         mid = self.current_map
+        if MAPS[mid].get("scene") in INTERIOR_SCENES:
+            return ""
         if MAPS[mid].get("scene") == "throne":
             return "ash"
         roll = random.Random(f"weather:{mid}:{self.day_phase}").random()
@@ -13417,6 +14883,129 @@ class RogueNanniGame:
         if roll < 0.38:
             return "mist"
         return ""
+
+    def draw_mine_props(self, mdata):
+        """The landmarks of each mine: furnaces, bells, shrines, pools and scars."""
+        for prop in mdata.get("props", []):
+            kind = prop.get("kind")
+            tiles = prop.get("tiles", [])
+            if tiles:
+                for x, y in tiles:
+                    cx, cy = x * TILE_SIZE + 24, y * TILE_SIZE + 24
+                    if kind == "scar":
+                        self.canvas.create_line(cx - 18, cy - 10, cx - 4, cy - 2, cx + 10, cy - 9,
+                                                cx + 20, cy + 7, fill="#3b1a0d", width=3)
+                        self.canvas.create_line(cx - 14, cy + 9, cx + 2, cy + 2, cx + 16, cy + 10,
+                                                fill="#78350f", width=2)
+                        self.canvas.create_oval(cx - 2, cy - 2, cx + 4, cy + 4,
+                                                fill="#ea580c", outline="")
+                    elif kind == "pool":
+                        self.canvas.create_oval(cx - 20, cy - 12, cx + 20, cy + 12,
+                                                fill="#0e7490", outline="#164e63", width=2)
+                        self.canvas.create_line(cx - 12, cy - 4, cx + 4, cy - 6,
+                                                fill="#67e8f9", width=2)
+                        self.canvas.create_line(cx - 4, cy + 4, cx + 12, cy + 2,
+                                                fill="#22d3ee", width=1)
+                    elif kind == "rubble":
+                        self.canvas.create_polygon(cx - 18, cy + 10, cx - 12, cy - 4, cx - 2, cy + 2,
+                                                   cx - 4, cy + 12,
+                                                   fill="#475569", outline="#1e293b", width=1)
+                        self.canvas.create_polygon(cx - 2, cy + 12, cx + 2, cy - 2, cx + 12, cy + 4,
+                                                   cx + 10, cy + 13,
+                                                   fill="#64748b", outline="#1e293b", width=1)
+                        self.canvas.create_polygon(cx + 8, cy + 10, cx + 14, cy + 2, cx + 20, cy + 10,
+                                                   fill="#334155", outline="#1e293b", width=1)
+                    elif kind == "candles":
+                        self.canvas.create_oval(cx - 7, cy - 7, cx + 7, cy + 7,
+                                                fill="#f59e0b", outline="", stipple="gray25")
+                        self.canvas.create_rectangle(cx - 2, cy + 1, cx + 2, cy + 14,
+                                                     fill="#f8fafc", outline="#94a3b8")
+                        self.canvas.create_oval(cx - 3, cy - 7, cx + 3, cy + 1,
+                                                fill="#fde68a", outline="#f97316")
+                    elif kind == "rail":
+                        self.canvas.create_line(cx - 24, cy + 4, cx + 24, cy + 4,
+                                                fill="#3f3a33", width=3)
+                        self.canvas.create_line(cx - 24, cy + 12, cx + 24, cy + 12,
+                                                fill="#3f3a33", width=3)
+                        for i in range(3):
+                            xx = cx - 18 + i * 18
+                            self.canvas.create_line(xx, cy + 1, xx, cy + 15,
+                                                    fill="#5b4632", width=2)
+                continue
+
+            x, y = prop.get("x", 0), prop.get("y", 0)
+            w, h = prop.get("w", 2) * TILE_SIZE, prop.get("h", 2) * TILE_SIZE
+            sx, sy = x * TILE_SIZE, y * TILE_SIZE
+            if kind == "furnace":
+                self.canvas.create_oval(sx + 12, sy + h - 20, sx + w - 12, sy + h + 8,
+                                        fill="#f97316", outline="", stipple="gray50")
+                self.canvas.create_rectangle(sx + 6, sy + 8, sx + w - 6, sy + h - 2,
+                                             fill="#2b211b", outline="#0b1220", width=3)
+                for i in range(3):
+                    yy = sy + 22 + i * 18
+                    self.canvas.create_line(sx + 10, yy, sx + w - 10, yy, fill="#4a382c", width=2)
+                self.canvas.create_rectangle(sx + 20, sy + 42, sx + w - 20, sy + h - 8,
+                                             fill="#120c08", outline="#0b1220", width=2)
+                self.canvas.create_oval(sx + 26, sy + 56, sx + w - 26, sy + h - 4,
+                                        fill="#f97316", outline="#fbbf24", width=2)
+                self.canvas.create_oval(sx + 32, sy + 62, sx + w - 32, sy + h - 10,
+                                        fill="#fde68a", outline="")
+                self.canvas.create_rectangle(sx + w // 2 - 9, sy + 2, sx + w // 2 + 9, sy + 24,
+                                             fill="#3a2c24", outline="#0b1220", width=2)
+            elif kind == "seal":
+                self.canvas.create_rectangle(sx + 4, sy + 4, sx + w - 4, sy + h - 2,
+                                             fill="#4a2c14", outline="#1f1408", width=3)
+                self.canvas.create_rectangle(sx + 12, sy + 10, sx + w - 12, sy + h - 6,
+                                             fill="#5b3518", outline="#2b1a08", width=2)
+                self.canvas.create_line(sx + 12, sy + 10, sx + w - 12, sy + h - 6,
+                                        fill="#8a5a2b", width=5)
+                self.canvas.create_line(sx + w - 12, sy + 10, sx + 12, sy + h - 6,
+                                        fill="#8a5a2b", width=5)
+                for i in range(5):
+                    xx = sx + 18 + i * 14
+                    self.canvas.create_oval(xx, sy + h // 2 - 5, xx + 10, sy + h // 2 + 5,
+                                            outline="#94a3b8", width=2)
+                self.canvas.create_rectangle(sx + w // 2 - 7, sy + h // 2 - 10,
+                                             sx + w // 2 + 7, sy + h // 2 + 10,
+                                             fill="#64748b", outline="#1e293b", width=2)
+            elif kind == "bell":
+                self.canvas.create_oval(sx + 16, sy + h - 18, sx + w - 16, sy + h + 4,
+                                        fill="#eab308", outline="", stipple="gray25")
+                self.canvas.create_rectangle(sx + 6, sy + 4, sx + w - 6, sy + 14,
+                                             fill="#4b2e12", outline="#1f1408", width=2)
+                for px in (sx + 14, sx + w - 22):
+                    self.canvas.create_rectangle(px, sy + 8, px + 8, sy + h - 6,
+                                                 fill="#3f2410", outline="#1f1408", width=1)
+                self.canvas.create_polygon(sx + 30, sy + 20, sx + w - 30, sy + 20,
+                                           sx + w - 22, sy + h - 26, sx + w - 30, sy + h - 18,
+                                           sx + 30, sy + h - 18, sx + 22, sy + h - 26,
+                                           fill="#d4a72c", outline="#78350f", width=2)
+                self.canvas.create_oval(sx + 30, sy + 12, sx + w - 30, sy + 30,
+                                        fill="#eab308", outline="#78350f", width=2)
+                self.canvas.create_line(sx + w // 2, sy + 10, sx + w // 2, sy + 20,
+                                        fill="#78350f", width=3)
+                self.canvas.create_line(sx + 28, sy + h - 26, sx + w - 28, sy + h - 26,
+                                        fill="#fde68a", width=2)
+                self.canvas.create_oval(sx + w // 2 - 6, sy + h - 24, sx + w // 2 + 6, sy + h - 12,
+                                        fill="#a16207", outline="#451a03", width=1)
+            elif kind == "altar":
+                # A stepped stone altar with a glowing basin, not a door shape.
+                self.canvas.create_rectangle(sx + 6, sy + h - 30, sx + w - 6, sy + h - 4,
+                                             fill="#1f2937", outline="#0b1220", width=2)
+                self.canvas.create_rectangle(sx + 26, sy + 52, sx + w - 26, sy + h - 22,
+                                             fill="#334155", outline="#0f172a", width=2)
+                self.canvas.create_rectangle(sx + 8, sy + 34, sx + w - 8, sy + 56,
+                                             fill="#475569", outline="#0b1220", width=3)
+                self.canvas.create_oval(sx + 18, sy + 8, sx + w - 18, sy + 42,
+                                        fill="#0e7490", outline="#67e8f9", width=2)
+                self.canvas.create_oval(sx + 26, sy + 16, sx + w - 26, sy + 34,
+                                        fill="#22d3ee", outline="")
+                self.canvas.create_text(sx + w // 2, sy + 74, text="*", fill="#67e8f9",
+                                        font=("Segoe UI", 12, "bold"))
+                self.canvas.create_line(sx + 20, sy + 88, sx + w - 20, sy + 88,
+                                        fill="#1e293b", width=2)
+                self.canvas.create_line(sx + 14, sy + 100, sx + w - 14, sy + 100,
+                                        fill="#1e293b", width=2)
 
     def draw_sky_overlay(self):
         """The light of the hour and the weather, drawn over the field only."""
@@ -13509,6 +15098,8 @@ class RogueNanniGame:
             return False
         if any(p["x"] == x and p["y"] == y and not p.get("taken")
                for p in mdata.get("pickups", [])):
+            return False
+        if any(v["x"] == x and v["y"] == y for v in mdata.get("ore_veins", [])):
             return False
         return True
 
@@ -13630,6 +15221,8 @@ class RogueNanniGame:
         out = []
         for mid, m in MAPS.items():
             if mid.startswith("home_"):
+                continue
+            if m.get("scene") in INTERIOR_SCENES:
                 continue
             if m["encounter_rate"] > 0 or mid.startswith(("city_", "village_")) or mid == "village":
                 out.append(mid)
@@ -13949,6 +15542,28 @@ class RogueNanniGame:
             self.canvas.create_text(ax - 51, ay, text=str(ri + 1), fill="#e2e8f0",
                                     font=("Segoe UI", 8, "bold"))
 
+        # Mine entrances: one gold door on the region's _02 map square.
+        # The levels inside the mine stay off the map.
+        mine_doors = ((0, "steppe_rustfall_shaft", "steppe_rustfall"),
+                      (2, "ridge_bellshaft", "ridge_bell"),
+                      (3, "saltglass_tideshaft", "saltglass_tide"))
+        for ri, door_id, prefix in mine_doors:
+            ax, ay = spots[ri]
+            x1 = ax - 31 + 2 * 13
+            y1 = ay - 12
+            lit = door_id in self.visited
+            gold = "#f6c453" if lit else "#9a8850"
+            self.canvas.create_rectangle(x1 - 1, y1 - 1, x1 + 12, y1 + 12,
+                                         outline=gold, width=2)
+            self.canvas.create_rectangle(x1 + 3, y1 + 3, x1 + 8, y1 + 10,
+                                         fill="#0b1424" if lit else "#0a0f18",
+                                         outline=gold, width=1)
+            self.canvas.create_line(x1 + 4, y1 + 6, x1 + 7, y1 + 6,
+                                    fill=gold, width=1)
+            if self.current_map.startswith(prefix):
+                self.canvas.create_oval(x1 - 4, y1 - 4, x1 + 15, y1 + 15,
+                                        outline="#facc15", width=2)
+
         # the old story maps: every one of them, joined to the road from below
         story = []
         for mid, mdata in MAPS.items():
@@ -13962,7 +15577,7 @@ class RogueNanniGame:
         story.sort()
         sx, sy = 414, 290
         self.canvas.create_line(sx, 264, sx, 196, fill="#64748b", width=1)
-        self.round_rect(sx - 54, 262, sx + 54, 312, 9, fill="#0b1626",
+        self.round_rect(sx - 60, 262, sx + 60, 324, 9, fill="#0b1626",
                         outline="#475569", width=1)
         self.canvas.create_text(sx, 269, text="OLD WORLD", fill="#94a3b8",
                                 font=("Segoe UI", 7, "bold"))
@@ -13989,9 +15604,8 @@ class RogueNanniGame:
                                 fill="#94a3b8", font=("Segoe UI", 8))
         self.canvas.create_text(WIN_W // 2, 514,
                                 text="One road runs from the west to the east through all ten regions.\n"
-                                     "Small squares are single maps.  Amber squares beside a town are its houses.",
-
-
+                                     "Small squares are single maps.  Amber squares beside a town are its houses.\n"
+                                     "Gold door = mine entrance: Rustfall (1), Hollow Bell (3), Glasswake (4). Only the entrance is shown.",
                                 fill="#64748b", font=("Segoe UI", 8), justify="center",
                                 width=WIN_W - 70)
         self.canvas.create_text(WIN_W // 2, VIEW_H - 30, text="[E] / [ESC] or click here to close",
@@ -14216,9 +15830,9 @@ class RogueNanniGame:
 
         if self.mode == "craft":
             for i in range(len(RECIPES)):
-                y1 = 160 + i * 76
-                if 120 <= x <= WIN_W - 120 and y1 <= y <= y1 + 62:
-                    self.on_key(KeyPress(str(i + 1)))
+                y1 = 148 + i * 30
+                if 120 <= x <= WIN_W - 120 and y1 <= y <= y1 + 27:
+                    self.on_key(KeyPress(CRAFT_KEYS[i]))
                     return
             if y >= VIEW_H - 130:
                 self.on_key(KeyPress("escape"))
@@ -14379,8 +15993,8 @@ class RogueNanniGame:
         if self.mode == "craft":
             if key in ("escape", "e"):
                 self.open_guild()
-            elif key in ("1", "2", "3"):
-                self.do_craft(int(key) - 1)
+            elif key in CRAFT_KEYS[:len(RECIPES)]:
+                self.do_craft(CRAFT_KEYS.index(key))
             return
 
         if self.mode == "room":
