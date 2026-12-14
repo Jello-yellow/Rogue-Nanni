@@ -134,7 +134,7 @@ with the game icon (`game.ico`) and version details (`version_info.txt`).
 | File | What it is |
 | --- | --- |
 | `Rogue_Nanni-v3.py` | The complete game: art, maps, quests, battles, saves and the updater |
-| `Rogue Nanni.exe` | Ready-to-run Windows build of version 3.3 |
+| `Rogue Nanni.exe` | Ready-to-run Windows build of version 3.4.0.0 |
 | `screenshots/` | 19 pictures of the game and its menus |
 | `game.ico` | Program icon, painted by the game |
 | `Rogue Nanni.spec` | PyInstaller build recipe |
