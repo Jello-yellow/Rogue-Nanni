@@ -53,8 +53,9 @@ WIN_H = VIEW_H + HUD_H          # 720
 ENCOUNTER_MIN_STEPS = 5          # minimum steps between random battles
 
 APP_NAME = "Rogue Nanni"
-GAME_VERSION = "3.4.0"
+GAME_VERSION = "3.4.1"
 GITHUB_SLUG = "Jello-yellow/Rogue-Nanni"
+DISCORD_URL = "https://discord.gg/S3asJFWprT"
 UPDATE_API = f"https://api.github.com/repos/{GITHUB_SLUG}/releases/latest"
 UPDATE_PAGE = f"https://github.com/{GITHUB_SLUG}/releases/latest"
 UPDATE_CHECK_DELAY_MS = 2000
@@ -10151,6 +10152,7 @@ class RogueNanniGame:
         self.update_bar = None
         self.update_percent = None
         self.update_bar_box = (0, 0, 0, 0)
+        self.discord_box = None
         self.update_button = None
         self.update_auto_done = False
 
@@ -11209,6 +11211,26 @@ class RogueNanniGame:
         self.canvas.create_text(WIN_W // 2, 534, text="Bag: I     Quests: Q     Menu: E     Help: ESC",
                                 fill="#94a3b8", font=("Segoe UI", 10))
         self.draw_difficulty_slider(WIN_W // 2, 576)
+        self.draw_discord_badge()
+
+    def draw_discord_badge(self):
+        """A small Discord button in the bottom right of the title screen."""
+        w, h = 172, 34
+        x1 = WIN_W - w - 28
+        y1 = WIN_H - h - 18
+        x2, y2 = x1 + w, y1 + h
+        self.round_rect(x1, y1, x2, y2, 17, fill="#5865F2", outline="#a5b4fc", width=1)
+        fx, fy, fw, fh = x1 + 12, y1 + 8, 26, h - 16
+        self.canvas.create_polygon(fx - 1, fy + 5, fx + 6, fy + 9, fx - 1, fy + 15,
+                                   fill="#ffffff", outline="")
+        self.canvas.create_polygon(fx + fw + 1, fy + 5, fx + fw - 6, fy + 9, fx + fw + 1, fy + 15,
+                                   fill="#ffffff", outline="")
+        self.canvas.create_oval(fx, fy, fx + fw, fy + fh, fill="#ffffff", outline="")
+        self.canvas.create_oval(fx + 6, fy + 6, fx + 10, fy + 12, fill="#5865F2", outline="")
+        self.canvas.create_oval(fx + 16, fy + 6, fx + 20, fy + 12, fill="#5865F2", outline="")
+        self.canvas.create_text(fx + fw + 12, y1 + h // 2, anchor="w", text="Discord",
+                                fill="#ffffff", font=("Segoe UI", 11, "bold"))
+        self.discord_box = (x1, y1, x2, y2)
 
     def draw_difficulty_slider(self, cx, cy):
         """Three stops: Easy, Normal, Hard."""
@@ -15866,6 +15888,10 @@ class RogueNanniGame:
             return
 
         if self.mode == "title":
+            box = self.discord_box
+            if box and box[0] <= x <= box[2] and box[1] <= y <= box[3]:
+                webbrowser.open(DISCORD_URL)
+                return
             self.render_map()
             self.start_dialogue([
                 ("Nanni", ("Actor1.png", 2), "Oakhaven Village is unusually quiet today... I should speak with Elder Rowan up north.")
